@@ -1,11 +1,12 @@
 import styles from './ContactLinks.module.css'
+import { cvFiles } from '../data/cv'
 
 // Los datos de contacto se pueden actualizar aquí sin cambiar la presentación.
 const contactLinks = [
   { title: 'Escríbeme', subtitle: 'raisa.j.ochoa@gmail.com', href: 'mailito:raisa.j.ochoa@gmail.com', icon: 'email' },
   { title: 'GitHub', subtitle: 'Explora mi código y repositorios', href: 'https://github.com/rjodomin', icon: 'github', external: true },
   { title: 'LinkdIn', subtitle: 'Conecta conmigo profesionalmente', href: 'https://www.linkedin.com/in/raisa-julia-ochoa', icon: 'linkedin', external: true },
-  { title: 'Mi CV', subtitle: 'Échale un ojo o descarga mi CV', href: '/assets/cv/CV_Raisa_Ochoa_EN.pdf.pdf', icon: 'document', external: true },
+  { title: 'Mi CV', subtitle: 'Échale un ojo o descarga mi CV', href: cvFiles.en, icon: 'document', external: true },
 ] as const
 
 type ContactIcon = (typeof contactLinks)[number]['icon']

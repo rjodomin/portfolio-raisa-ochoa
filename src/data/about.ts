@@ -15,16 +15,16 @@ export const aboutContent: Record<'es' | 'en', AboutContent> = {
   es: {
     eyebrow: 'TECNOLOGÍA Y CREATIVIDAD',
     title: '¡Hola, soy Raisa!',
-    subtitle: 'Desarrolladora web y comunicadora audiovisual',
+    subtitle: 'Desarrolladora web y técnica audiovisual',
     paragraphs: [
-      'Soy desarrolladora web y comunicadora audiovisual, con un especial interés por la conexión entre la tecnología, el diseño y la creatividad.',
+      'Soy desarrolladora web y técnica audiovisual, con un especial interés por la conexión entre la tecnología, el diseño y la creatividad.',
       'Mi trayectoria me ha permitido explorar diferentes formas de crear, desde la fotografía y la producción audiovisual hasta el desarrollo de aplicaciones web. Disfruto transformando ideas en proyectos funcionales, resolviendo problemas y aprendiendo nuevas tecnologías.',
       'Me interesa especialmente el desarrollo Full Stack, la creación de experiencias digitales y la aplicación de la tecnología a entornos creativos.',
       'Actualmente, estoy orientando mi carrera profesional hacia el desarrollo de software, con muchas ganas de seguir aprendiendo, afrontar nuevos retos y formar parte de proyectos en los que pueda aportar tanto mis conocimientos técnicos como mi perspectiva creativa.',
       'Fuera del código, me apasionan el cine, la fotografía, la música, los conciertos, los viajes, la cultura y la naturaleza. Todas estas inquietudes forman parte de mi manera de entender la creatividad y de afrontar nuevos proyectos.',
     ],
     facts: [
-      { title: 'Mi formación', content: 'Desarrollo de Aplicaciones Web y Comunicación Audiovisual.' },
+      { title: 'Mi formación', content: 'Desarrollo de Aplicaciones Web y Técnica Audiovisual.' },
       { title: 'Experiencia profesional', content: 'Junior Full Stack Developer Intern en EDUCA360.' },
       { title: 'Mi futuro profesional', content: 'Desarrollo de software, desarrollo Full Stack y tecnologías creativas.' },
       { title: 'Mis pasiones', content: 'Cine, fotografía, música, conciertos, viajes, cultura y naturaleza.' },

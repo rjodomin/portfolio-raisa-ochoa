@@ -5,6 +5,7 @@ import type { PortfolioRecord } from './records'
 import { webProjects, type WebProject } from './webProjects'
 import { aboutContent } from './about'
 import aboutPortrait from '../assets/about/portrait-about.png'
+import { cvContent } from './cv'
 
 export type CollectionEntry = {
   id: string
@@ -58,9 +59,11 @@ export const collections: Record<PortfolioRecord['id'], RecordCollection> = {
   music: { eyebrow: 'Música', title: 'El lado musical',
     description: 'La música forma parte de la identidad de este espacio.',
     entries: [pending('music-pending', 'Colección musical', 'Contenido provisional. La selección musical está en preparación.')] },
-  cv: { eyebrow: 'CV / Experiencia', title: 'Mi recorrido',
-    description: 'Formación y experiencia, reunidas en una colección.',
-    entries: [pending('cv-pending', 'CV / Experiencia', 'Contenido provisional. La formación y la experiencia se añadirán cuando estén confirmadas.', clouds)] },
+  cv: { eyebrow: cvContent.es.eyebrow, title: cvContent.es.title,
+    description: cvContent.es.subtitle,
+    entries: [{ id: 'cv', title: 'CV / Experiencia', color: '#eaa8b4', image: clouds,
+      imageNote: '', provisional: false, summary: cvContent.es.profile[0],
+      description: cvContent.es.profile.join(' ') }] },
   contact: { eyebrow: 'Contacto', title: 'Seguimos en contacto',
     description: '¿Tienes un proyecto en mente, una oportunidad profesional o simplemente quieres conectar? Estoy abierta a nuevas experiencias, colaboraciones y oportunidades para seguir aprendiendo y creciendo como desarrolladora.',
     entries: [{ id: 'contact-pending', title: 'Contacto', summary: '', description: '', image: palms,
