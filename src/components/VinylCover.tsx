@@ -1,6 +1,7 @@
 ﻿import type { CSSProperties } from 'react'
 import type { PortfolioRecord } from '../data/records'
 import { sleevePlacement } from '../data/scene'
+import aboutCover from '../assets/about/cover-about.jpeg'
 import styles from './RecordShelf.module.css'
 
 const artwork = import.meta.glob('../assets/sleeve-*.webp', {
@@ -23,7 +24,7 @@ export function VinylCover({ record, selected, onSelect }: Props) {
 
   return (
     <button id={`record-${record.id}`} type="button"
-      className={`${styles.cover} ${record.id === 'web' ? styles.webCover : ''} ${selected ? styles.selected : ''}`}
+      className={`${styles.cover} ${record.id === 'web' ? styles.webCover : ''} ${record.id === 'about' ? styles.aboutCover : ''} ${selected ? styles.selected : ''}`}
       style={style} aria-pressed={selected}
       aria-label={`Seleccionar ${record.title}`} onClick={() => onSelect(record)}>
       <img className={styles.sleeve} src={artwork[`../assets/sleeve-${record.id}.webp`]} alt="" draggable="false" />
@@ -35,6 +36,8 @@ export function VinylCover({ record, selected, onSelect }: Props) {
           alt="" draggable="false" decoding="async"
         />
       ))}
+      {record.id === 'about' && <img className={styles.aboutPhoto} src={aboutCover}
+        alt="Raisa Ochoa al aire libre en un paisaje rural" draggable="false" />}
       {record.id === 'web' && (
         <svg className={styles.webEditor} viewBox="0 0 160 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
           <rect width="160" height="160" fill="#252a35" />

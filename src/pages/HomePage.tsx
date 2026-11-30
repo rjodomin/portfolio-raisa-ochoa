@@ -86,6 +86,7 @@ export function HomePage() {
         {selected && selection && <SelectionPanel key={selected.id} selected={selected} activeId={selection.entryId}
           playing={playing} closing={closing} mode={mode} lampOn={lampOn}
           onSelect={selectEntry} onToggle={() => setPlaying(value => !value)} onToggleLamp={() => setLampOn(value => !value)}
+          onNavigate={id => { const record = records.find(item => item.id === id); if (record) selectRecord(record) }}
           onClose={closePanel} onClosed={finishClose} />}
       </main>
       <footer className={styles.footer}><span>Raisa Ochoa — Web & audiovisual</span><span>Un espacio en construcción, hecho con calma.</span></footer>

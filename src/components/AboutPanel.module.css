@@ -1,0 +1,24 @@
+.portrait { margin: 0; align-self: start; min-width: 0; }
+.portrait img { display: block; width: 100%; height: auto; border-radius: 10px; }
+.portrait figcaption { margin-top: .6rem; color: #e8d4bd; font-size: .75rem; letter-spacing: .04em; }
+.content { min-width: 0; }
+.eyebrow { margin: 0 0 .8rem; color: #e9c8a6; font-size: .65rem; line-height: 1.4; letter-spacing: .12em; }
+.content h2 { margin: 0 0 .5rem; font-size: clamp(1.6rem, 2vw, 2.3rem); line-height: 1.1; letter-spacing: -.03em; }
+.subtitle { margin: 0 0 1.15rem; color: #f0d2b1; font-size: 1rem; line-height: 1.4; }
+.biography { font-size: .875rem; line-height: 1.6; }
+.biography p { margin: 0 0 .8rem; }
+.facts { margin: 1.1rem 0 0; border-top: 1px solid #edc59e55; }
+.facts div { display: grid; grid-template-columns: minmax(8rem, .8fr) minmax(0, 2fr); gap: .5rem 1rem; padding: .65rem 0; border-bottom: 1px solid #edc59e33; font-size: .8rem; line-height: 1.5; }
+.facts dt { color: #f0d2b1; font-weight: 600; }
+.facts dd { margin: 0; }
+.links { display: flex; flex-wrap: wrap; gap: .7rem 1.5rem; margin-top: 1rem; }
+.links button { min-height: 44px; padding: .4rem 0; border: 0; border-bottom: 1px solid #e6c5a3; color: #fff3e2; background: transparent; font: inherit; font-size: .8rem; cursor: pointer; }
+.links button:hover { color: #f3c99f; }
+.links span { margin-left: .35rem; }
+@media (min-width: 701px) {
+  .portrait { position: sticky; top: 2rem; }
+}
+@media (max-width: 700px) {
+  .portrait { max-width: min(68%, 230px); }
+  .facts div { grid-template-columns: minmax(0, 1fr); gap: .15rem; }
+}

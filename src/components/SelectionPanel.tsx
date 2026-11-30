@@ -7,20 +7,23 @@ import { ProjectCarousel } from './ProjectCarousel'
 import { MiniVinylPlayer } from './MiniVinylPlayer'
 import { ProjectDetail } from './ProjectDetail'
 import { ContactLinks } from './ContactLinks'
+import { AboutPanel } from './AboutPanel'
 import styles from './SelectionPanel.module.css'
 
 type Props = {
   selected: PortfolioRecord; activeId: string; playing: boolean; closing: boolean
   mode: AmbientMode; lampOn: boolean
   onSelect: (id: string) => void; onToggle: () => void; onToggleLamp: () => void
+  onNavigate: (id: 'cv' | 'contact') => void
   onClose: () => void; onClosed: () => void
 }
 
-export function SelectionPanel({ selected, activeId, playing, closing, mode, lampOn, onSelect, onToggle, onToggleLamp, onClose, onClosed }: Props) {
+export function SelectionPanel({ selected, activeId, playing, closing, mode, lampOn, onSelect, onToggle, onToggleLamp, onNavigate, onClose, onClosed }: Props) {
   const panel = useRef<HTMLElement>(null)
   const [detail, setDetail] = useState<'all' | 'entry' | null>(null)
   const collection = collections[selected.id]
   const isContact = selected.id === 'contact'
+  const isAbout = selected.id === 'about'
   const index = collection.entries.findIndex(entry => entry.id === activeId)
   const active = collection.entries[index]
   const move = (direction: number) => onSelect(collection.entries[(index + direction + collection.entries.length) % collection.entries.length].id)
@@ -36,13 +39,13 @@ export function SelectionPanel({ selected, activeId, playing, closing, mode, lam
 
   return createPortal(<section ref={panel} className={styles.panel} aria-labelledby="section-title"
     aria-label={`Explorador de ${selected.title}`} data-explorer data-ambient={mode} data-closing={closing}
-    tabIndex={-1} onAnimationEnd={event => { if (closing && event.target === event.currentTarget) onClosed() }}>
+    data-about={isAbout} tabIndex={-1} onAnimationEnd={event => { if (closing && event.target === event.currentTarget) onClosed() }}>
     <div className={styles.actions}>
       <button type="button" aria-label={lampOn ? 'Apagar lámpara desde el panel' : 'Encender lámpara desde el panel'} aria-pressed={lampOn} onClick={onToggleLamp}>☼</button>
       <button type="button" onClick={onClose} aria-label="Cerrar sección y retirar el vinilo">×</button>
     </div>
-    <div className={styles.layout} data-contact={isContact}>
-      <div className={styles.introduction}>
+    <div className={styles.layout} data-contact={isContact} data-about={isAbout}>
+      {isAbout ? <AboutPanel onNavigate={onNavigate} /> : <><div className={styles.introduction}>
         <p className={styles.eyebrow}>{collection.eyebrow}</p>
         <h2 id="section-title">{collection.title}</h2>
         <p className={styles.description}>{collection.description}</p>
@@ -53,8 +56,8 @@ export function SelectionPanel({ selected, activeId, playing, closing, mode, lam
       </div>
       {isContact ? <ContactLinks /> : <ProjectCarousel entries={collection.entries} activeId={activeId} onSelect={onSelect}
         onDetail={() => setDetail('entry')} webProjects={selected.id === 'web'}
-        onOpenEntry={id => { onSelect(id); setDetail('entry') }} />}
-      <MiniVinylPlayer playing={playing} color={active.color} title={active.title}
+        onOpenEntry={id => { onSelect(id); setDetail('entry') }} />}</>}
+      <MiniVinylPlayer playing={playing} color={active.color} title={isAbout ? selected.title : active.title}
         multiple={collection.entries.length > 1} onToggle={onToggle} onPrevious={() => move(-1)} onNext={() => move(1)} />
     </div>
     {detail && <ProjectDetail entry={active} collection={collection} catalogue={detail === 'all'}

@@ -3,6 +3,8 @@ import architecture from '../assets/cover-architecture.webp'
 import palms from '../assets/cover-palms.webp'
 import type { PortfolioRecord } from './records'
 import { webProjects, type WebProject } from './webProjects'
+import { aboutContent } from './about'
+import aboutPortrait from '../assets/about/portrait-about.png'
 
 export type CollectionEntry = {
   id: string
@@ -42,12 +44,12 @@ export const collections: Record<PortfolioRecord['id'], RecordCollection> = {
     })),
   },
   about: {
-    eyebrow: 'Sobre mí', title: 'Un espacio de encuentro',
-    description: 'Desarrollo web, comunicación audiovisual, diseño y música.',
-    entries: [{ id: 'raisa', title: 'Raisa Ochoa', color: '#e9a499', image: clouds,
-      imageNote: 'Arte provisional · no es un retrato', provisional: true,
-      summary: 'Desarrolladora web y comunicación audiovisual.',
-      description: 'Raisa Ochoa. Desarrollo web, comunicación audiovisual, diseño y música son los puntos de encuentro de este portfolio. La biografía ampliada está pendiente de incorporar.',
+    eyebrow: aboutContent.es.eyebrow, title: aboutContent.es.title,
+    description: aboutContent.es.subtitle,
+    entries: [{ id: 'raisa', title: aboutContent.es.caption, color: '#e9a499', image: aboutPortrait,
+      imageNote: aboutContent.es.portraitAlt, provisional: false,
+      summary: aboutContent.es.subtitle,
+      description: aboutContent.es.paragraphs.join(' '),
     }],
   },
   film: { eyebrow: 'Audiovisual', title: 'Historias por compartir',
