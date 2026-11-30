@@ -1,0 +1,42 @@
+.study { min-width: 0; color: var(--case-text, #302c24); }
+.study * { box-sizing: border-box; }
+.back { min-height: 44px; padding: .4rem 0; border: 0; border-bottom: 1px solid var(--case-border, #927b65); background: transparent; color: inherit; cursor: pointer; }
+.header { display: grid; grid-template-columns: minmax(110px, 180px) minmax(0, 1fr); align-items: center; gap: clamp(1rem, 4vw, 2rem); margin: 1.5rem 0; }
+.logo { width: 100%; aspect-ratio: 1; padding: 1rem; background: #f8f3e9; }
+.heading { min-width: 0; }
+.heading h2 { margin: 0; font-family: Georgia, 'Times New Roman', serif; font-size: clamp(2rem, 5vw, 3.4rem); line-height: 1.05; overflow-wrap: anywhere; }
+.eyebrow { margin: 0 0 .65rem; font-size: .7rem; letter-spacing: .14em; }
+.subtitle { margin: .6rem 0 1rem; color: var(--case-muted, #655343); }
+.meta, .tags { display: flex; flex-wrap: wrap; gap: .45rem; margin: 0; padding: 0; list-style: none; }
+.meta li, .tags li { padding: .38rem .65rem; border: 1px solid var(--case-border, #b6a38f); border-radius: 2rem; font-size: .76rem; line-height: 1.35; }
+.lead { font-family: Georgia, 'Times New Roman', serif; font-size: clamp(1.05rem, 2vw, 1.3rem); line-height: 1.6; margin: 1.75rem 0; }
+.section { padding: 2rem 0; border-top: 1px solid var(--case-border, #bfae9b); }
+.section h3 { margin: 0 0 1.2rem; font-family: Georgia, 'Times New Roman', serif; font-size: clamp(1.35rem, 3vw, 1.8rem); font-weight: 400; }
+.section p { margin: 0 0 .85rem; line-height: 1.7; }
+.section p:last-child { margin-bottom: 0; }
+.facts { display: flex; flex-wrap: wrap; gap: 1rem 2rem; margin: 1.5rem 0 0; }
+.facts div { min-width: 120px; }
+.facts dt { color: var(--case-muted, #6e5a49); font-size: .72rem; text-transform: uppercase; letter-spacing: .08em; }
+.facts dd { margin: .35rem 0 0; font-size: .9rem; }
+.participation { padding-left: 1rem; border-left: 3px solid var(--case-accent, #8b9a72); }
+.contributions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.3rem 2rem; margin: 0; padding: 0; list-style: none; }
+.contributions li { display: flex; align-items: start; gap: .75rem; min-width: 0; }
+.icon { flex: 0 0 auto; display: grid; place-items: center; width: 2rem; height: 2rem; border: 1px solid var(--case-border, #b7a28a); border-radius: 50%; color: var(--case-muted, #66513e); font-size: .7rem; }
+.section h4 { margin: 0 0 .45rem; font-size: .96rem; line-height: 1.4; }
+.contributions p, .evidence p { font-size: .9rem; }
+.technologyGroups { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.4rem; }
+.tags li { background: var(--case-tag-bg, #fffaf052); }
+.tags .primaryTag { border-color: var(--case-accent, #657b56); background: var(--case-primary-bg, #dce5d2); color: var(--case-primary-text, #273822); font-weight: 600; }
+.evidence { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; }
+.evidence figure { min-width: 0; margin: 0; }
+.evidence .diagram { grid-column: 1 / -1; }
+.evidence .diagram img { height: min(50vh, 430px); }
+.evidence figure:nth-last-child(1):nth-child(odd) { grid-column: 1 / -1; }
+.imageButton { position: relative; display: grid; place-items: center; width: 100%; padding: .5rem; border: 1px solid var(--case-border, #c0ab96); border-radius: 5px; background: var(--case-image-bg, #e7d9c7); cursor: zoom-in; }
+.imageButton img { display: block; width: 100%; height: 220px; object-fit: contain; }
+.imageButton span { position: absolute; right: .6rem; bottom: .6rem; display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 50%; background: #302c24e8; color: white; }
+.evidence figcaption { padding-top: .75rem; }
+.links { display: flex; flex-wrap: wrap; gap: .75rem; }
+.links a { display: inline-flex; align-items: center; min-height: 44px; padding: .65rem 1rem; border-radius: 4px; background: #46563a; color: #fff; text-decoration: none; }
+.study button:focus-visible, .study a:focus-visible { outline: 3px solid var(--case-focus, #536d42); outline-offset: 3px; }
+@media (max-width: 600px) { .header { grid-template-columns: 90px minmax(0, 1fr); gap: .85rem; } .logo { padding: .5rem; } .heading h2 { font-size: 1.8rem; } .meta { grid-column: 1 / -1; } .contributions, .technologyGroups, .evidence { grid-template-columns: 1fr; } .evidence figure:nth-last-child(1):nth-child(odd), .evidence .diagram { grid-column: auto; } .imageButton img { height: 190px; } .evidence .diagram img { height: min(45vh, 340px); } }

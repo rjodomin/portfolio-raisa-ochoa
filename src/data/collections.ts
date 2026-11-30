@@ -1,8 +1,8 @@
 import clouds from '../assets/cover-clouds.webp'
 import architecture from '../assets/cover-architecture.webp'
 import palms from '../assets/cover-palms.webp'
-import room from '../assets/reference-room.webp'
 import type { PortfolioRecord } from './records'
+import { webProjects, type WebProject } from './webProjects'
 
 export type CollectionEntry = {
   id: string
@@ -14,6 +14,7 @@ export type CollectionEntry = {
   color: string
   provisional: boolean
   technologies?: string[]
+  webProject?: WebProject
 }
 export type RecordCollection = {
   eyebrow: string
@@ -33,16 +34,12 @@ export const collections: Record<PortfolioRecord['id'], RecordCollection> = {
   web: {
     eyebrow: 'Proyectos destacados', title: 'Explora mis proyectos',
     description: 'Una colección de proyectos web para descubrir, carátula a carátula.',
-    entries: [
-      pending('aula-circular', 'Aula Circular', 'Ficha en preparación. Descripción, tecnologías y enlaces pendientes de confirmar.', clouds),
-      pending('framework', 'FRAMEWORK — Production Management', 'Ficha en preparación. Descripción, tecnologías y enlaces pendientes de confirmar.', architecture),
-      { id: 'portfolio', title: 'Portfolio interactivo de vinilos', color: '#b3caa0',
-        summary: 'Una habitación interactiva para explorar este portfolio mediante vinilos.',
-        description: 'Portfolio personal de Raisa Ochoa desarrollado con React, TypeScript y Vite. Integra carátulas interactivas, un tocadiscos animado, iluminación ambiental y una lámpara que se puede encender y apagar. La escena utiliza fotografías y controles HTML sobre un plano de coordenadas compartido.',
-        image: room, imageNote: 'Imagen de la habitación de este portfolio', provisional: false,
-        technologies: ['React', 'TypeScript', 'Vite', 'CSS Modules', 'ResizeObserver'],
-      },
-    ],
+    entries: webProjects.map(project => ({
+      id: project.id, title: project.name.es, summary: project.summary.es,
+      description: project.description?.es ?? '', image: project.logo, imageNote: '',
+      color: project.color, provisional: false, technologies: project.technologies,
+      webProject: project,
+    })),
   },
   about: {
     eyebrow: 'Sobre mí', title: 'Un espacio de encuentro',

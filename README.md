@@ -253,3 +253,14 @@ Genera capturas del panel en 2560×1440, 1920×1080, 1600×900, 1366×768,
 `explorer-*.png` las capturas del viewport, catálogo, ficha y noche sin lámpara.
 La validación se realiza en Edge local; Safari y dispositivos físicos no están
 cubiertos. No se han instalado dependencias ni modificado recursos fotográficos.
+# Proyectos de desarrollo web
+
+Los datos de las tres fichas están centralizados en `src/data/webProjects.ts`. Cada proyecto tiene textos `es` y puede recibir su traducción `en`; el selector de idioma se podrá conectar posteriormente. Añade únicamente información confirmada en los campos opcionales de descripción, objetivos, funcionalidades, tecnologías, responsabilidades, capturas y enlaces. Los apartados sin datos no se muestran.
+
+Coloca los logotipos en estas rutas (PNG):
+
+- `src/assets/projects/daw/logo-aula-circular.png`
+- `src/assets/projects/daw/logo-framework.png`
+- `src/assets/projects/daw/logo-portfolio-vinilos.png`
+
+Los logotipos conservan sus proporciones. Mientras falten, se muestra un espacio neutro. Para usar otro nombre PNG, actualiza el nombre correspondiente en `src/data/webProjects.ts`. Las capturas pueden guardarse en las carpetas de cada proyecto e incorporarse mediante el campo `screenshots`, junto con su texto alternativo.

@@ -51,11 +51,13 @@ export function SelectionPanel({ selected, activeId, playing, closing, mode, lam
         </div>
         <button type="button" className={styles.action} data-open-catalogue onClick={() => setDetail(collection.entries.length > 1 ? 'all' : 'entry')}>{collection.entries.length > 1 ? 'Ver todos' : 'Ver ficha'} <span aria-hidden="true">→</span></button></>}
       </div>
-      {isContact ? <ContactLinks /> : <ProjectCarousel entries={collection.entries} activeId={activeId} onSelect={onSelect} onDetail={() => setDetail('entry')} />}
+      {isContact ? <ContactLinks /> : <ProjectCarousel entries={collection.entries} activeId={activeId} onSelect={onSelect}
+        onDetail={() => setDetail('entry')} webProjects={selected.id === 'web'}
+        onOpenEntry={id => { onSelect(id); setDetail('entry') }} />}
       <MiniVinylPlayer playing={playing} color={active.color} title={active.title}
         multiple={collection.entries.length > 1} onToggle={onToggle} onPrevious={() => move(-1)} onNext={() => move(1)} />
     </div>
     {detail && <ProjectDetail entry={active} collection={collection} catalogue={detail === 'all'}
-      onSelect={id => { onSelect(id); setDetail('entry') }} onClose={() => setDetail(null)} />}
+      onSelect={id => { onSelect(id); setDetail('entry') }} onClose={() => setDetail(null)} onBack={() => setDetail(null)} />}
   </section>, document.body)
 }

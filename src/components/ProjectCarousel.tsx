@@ -1,10 +1,14 @@
 import { useEffect, useRef } from 'react'
 import type { CollectionEntry } from '../data/collections'
+import { ProjectLogo } from './ProjectLogo'
 import styles from './ProjectCarousel.module.css'
 
-type Props = { entries: CollectionEntry[]; activeId: string; onSelect: (id: string) => void; onDetail: () => void }
+type Props = {
+  entries: CollectionEntry[]; activeId: string; onSelect: (id: string) => void
+  onDetail: () => void; webProjects?: boolean; onOpenEntry?: (id: string) => void
+}
 
-export function ProjectCarousel({ entries, activeId, onSelect, onDetail }: Props) {
+export function ProjectCarousel({ entries, activeId, onSelect, onDetail, webProjects = false, onOpenEntry }: Props) {
   const track = useRef<HTMLUListElement>(null)
   const userScrolling = useRef(false)
   const settleTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
@@ -64,13 +68,18 @@ export function ProjectCarousel({ entries, activeId, onSelect, onDetail }: Props
         track.current?.children[next].querySelector('button')?.focus({ preventScroll: true })
       }}>
       {entries.map((entry, i) => <li key={entry.id} className={styles.item}>
-        <button type="button" className={styles.cover} aria-pressed={entry.id === activeId}
+        {webProjects ? <button type="button" className={styles.cover} data-active={entry.id === activeId}
+          aria-label={`Abrir ficha de ${entry.title}`} onClick={() => onOpenEntry?.(entry.id)} data-project={entry.id}>
+          <ProjectLogo src={entry.image} title={entry.title} className={styles.webLogo} />
+          <span className={styles.coverTitle}>{entry.title}</span>
+          <span className={styles.coverNumber}>{String(i + 1).padStart(2, '0')} / RAISA OCHOA</span>
+        </button> : <button type="button" className={styles.cover} aria-pressed={entry.id === activeId}
           aria-label={`Seleccionar ${entry.title}`} onClick={() => onSelect(entry.id)} data-project={entry.id}>
           <img src={entry.image} alt="" draggable="false" />
           <span className={styles.coverTitle}>{entry.title}</span>
           <span className={styles.coverNumber}>{String(i + 1).padStart(2, '0')} / RAISA OCHOA</span>
           {entry.provisional && <span className={styles.provisional}>Arte provisional</span>}
-        </button>
+        </button>}
       </li>)}
     </ul>
     <div className={styles.bottom}>
