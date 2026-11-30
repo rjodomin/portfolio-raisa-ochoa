@@ -25,12 +25,6 @@ export type RecordCollection = {
   description: string
   entries: CollectionEntry[]
 }
-const pending = (id: string, title: string, summary: string, image = palms): CollectionEntry => ({
-  id, title, summary, image, color: '#eaa8b4', provisional: true,
-  imageNote: 'Arte provisional · no es una captura',
-  description: `${summary} La información y los recursos de esta ficha están pendientes de incorporar.`,
-})
-
 // Only the three project names supplied by Raisa and facts from this checkout.
 // Art placeholders are deliberately labelled; no other projects are inspected.
 export const collections: Record<PortfolioRecord['id'], RecordCollection> = {
@@ -53,12 +47,9 @@ export const collections: Record<PortfolioRecord['id'], RecordCollection> = {
       description: aboutContent.es.paragraphs.join(' '),
     }],
   },
-  film: { eyebrow: 'Audiovisual', title: 'Historias por compartir',
-    description: 'Un espacio reservado para los proyectos audiovisuales.',
-    entries: [pending('film-pending', 'Colección audiovisual', 'Contenido provisional. Los proyectos audiovisuales se incorporarán cuando estén confirmados.', architecture)] },
-  music: { eyebrow: 'Música', title: 'El lado musical',
-    description: 'La música forma parte de la identidad de este espacio.',
-    entries: [pending('music-pending', 'Colección musical', 'Contenido provisional. La selección musical está en preparación.')] },
+  film: { eyebrow: 'Audiovisual', title: 'Audiovisual', description: '',
+    entries: [{ id: 'film-pending', title: 'Audiovisual', summary: '', description: '',
+      image: architecture, imageNote: '', color: '#eaa8b4', provisional: false }] },
   cv: { eyebrow: cvContent.es.eyebrow, title: cvContent.es.title,
     description: cvContent.es.subtitle,
     entries: [{ id: 'cv', title: 'CV / Experiencia', color: '#eaa8b4', image: clouds,

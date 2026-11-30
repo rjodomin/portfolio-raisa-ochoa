@@ -1,5 +1,15 @@
 /* Las carátulas son recortes de la escena: encajan con sus baldas y sus discos. */
 .shelf { position: absolute; left: calc(0% - var(--crop-offset)); top: 0; width: calc(100% * var(--crop-scale)); height: 100%; pointer-events: none; z-index: 4; }
+.lowerWall { position: absolute; left: 48.5%; top: 37.3%; width: 49.3%; height: 18.2%; clip-path: polygon(0 0, 100% 0, 100% 100%, 0 93%); mask-image: linear-gradient(to right, transparent, #000 1%, #000 99%, transparent); }
+.sceneFragment { position: absolute; inset: 0; width: 100%; height: 100%; filter: brightness(var(--lamp-gain, 1)); transition: opacity 1s, filter 1s; }
+.wallTone { background: linear-gradient(to bottom, #3d231f55, transparent 25%), linear-gradient(105deg, #aa7554, #91654e 38%, #93644d 72%, #a76f4d); }
+.wallTone.day { background: linear-gradient(to bottom, #3e342a50, transparent 25%), linear-gradient(105deg, #c0a789, #ae987e 40%, #ae967c 72%, #bda284); }
+.wallTone.cloudy { background: linear-gradient(to bottom, #302b2750, transparent 25%), linear-gradient(105deg, #927d6c, #827362 40%, #857361 72%, #927c69); }
+.wallTone.night { background: linear-gradient(to bottom, #1e100b70, transparent 25%), linear-gradient(105deg, #603720, #573321 40%, #643920 72%, #75441f); }
+.lowerDisc { position: absolute; top: 38.1%; width: 5.6%; height: 16.7%; overflow: hidden; }
+.lowerDisc.cv { left: 67.6%; }
+.lowerDisc.contact { left: 84.5%; height: 17.2%; border-radius: 0 100% 100% 0 / 0 50% 50% 0; background: radial-gradient(ellipse at left, #292724, #080909 72%, #030303); }
+.lowerDisc.contact .sceneFragment { clip-path: inset(0 32% 0 0); }
 .cover { position: absolute; appearance: none; padding: 0; border: 0; background: none; color: var(--ink); text-align: left; cursor: pointer; pointer-events: auto; transform-origin: bottom; transition: transform .25s, box-shadow .25s; }
 .sleeve { display: block; position: absolute; inset: 0; width: 100%; height: 100%; clip-path: var(--sleeve-clip); filter: brightness(var(--lamp-gain, 1)); user-select: none; transition: opacity 1s, filter 1s; }
 .day { opacity: var(--day-opacity, 0); }
@@ -23,5 +33,5 @@
   .arrow { width: 12px; height: 12px; font-size: 9px; right: 5%; bottom: 6%; }
   .caption { right: 14%; bottom: 6%; }
 }
-@media (prefers-reduced-motion: reduce) { .cover, .sleeve, .aboutPhoto, .webEditor { transition: none; } .cover:hover, .cover.selected { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .cover, .sleeve, .aboutPhoto, .webEditor, .sceneFragment { transition: none; } .cover:hover, .cover.selected { transform: none; } }
 

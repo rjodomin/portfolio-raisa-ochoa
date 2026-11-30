@@ -153,7 +153,7 @@ try {
   assert.equal(await evaluate(`getComputedStyle(document.querySelector('[data-mini-disc]')).animationName`), 'none')
   await closePanel()
   assert.equal(await evaluate(`document.activeElement.id`), 'record-web')
-  for (const id of ['about','film','music','cv','contact','web']) {
+  for (const id of ['about','film','cv','contact','web']) {
     await click(`#record-${id}`)
     assert.equal(await evaluate(`document.querySelector('#record-${id}').getAttribute('aria-pressed')`), 'true')
     assert.equal(await evaluate(`document.querySelectorAll('[data-explorer]').length`), 1, 'Una sola selección de sección')

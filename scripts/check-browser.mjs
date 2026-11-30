@@ -99,7 +99,8 @@ try {
       else setTimeout(check, 100);
     }; check();
   })`)
-  assert.equal(await evaluate(`document.querySelectorAll('[id^="record-"]').length`), 6)
+  assert.equal(await evaluate(`document.querySelectorAll('[id^="record-"]').length`), 5)
+  assert.equal(await evaluate(`!!document.querySelector('#record-music')`), false, 'Música ya no está disponible')
   assert.equal(await evaluate(`document.querySelector('select').value`), 'auto', 'La selección inicial usa la hora local')
   assert.equal(await evaluate(`document.querySelector('[data-ambient]').dataset.ambient`), await evaluate(`(() => { const h = new Date().getHours(); return h < 6 || h >= 21 ? 'night' : h < 11 ? 'morning' : h < 18 ? 'afternoon' : 'sunset'; })()`), 'El ambiente inicial corresponde al dispositivo')
   for (const mode of ['morning', 'afternoon', 'sunset', 'night', 'cloudy']) {
@@ -208,7 +209,7 @@ try {
             && Math.abs(r.width - plane.width * p.width / 100) < 1
             && Math.abs(r.height - plane.height * p.height / 100) < 1;
         });
-      })()`), 'Las seis carátulas comparten exactamente la proyección de la fotografía')
+      })()`), 'Las cinco carátulas comparten exactamente la proyección de la fotografía')
     } else {
       assert(layout.controls.every(control => control.width >= 44 && control.height >= 44), 'Áreas táctiles de al menos 44 px')
       assert(await evaluate(`getComputedStyle(document.querySelector('[class*="description"]')).fontSize`).then(size => parseFloat(size) >= 15), 'Presentación legible en móvil/tablet vertical')
@@ -233,12 +234,12 @@ try {
   }
   // Redimensionar conservando la selección y el giro, también entre modos de layout.
   await send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'no-preference' }] })
-  await evaluate(`document.querySelector('#record-music').click()`)
+  await evaluate(`document.querySelector('#record-film').click()`)
   for (const [width, height] of [[1600, 900], [1100, 650], [700, 500], [390, 844], [1920, 1080]]) {
     await send('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile: width <= 900 })
     await settleLayout(width, height)
-    assert.equal(await evaluate(`document.querySelector('#record-music').getAttribute('aria-pressed')`), 'true')
-    assert.match(await evaluate(`document.querySelector('[role="status"]').textContent`), /Música/)
+    assert.equal(await evaluate(`document.querySelector('#record-film').getAttribute('aria-pressed')`), 'true')
+    assert.match(await evaluate(`document.querySelector('[role="status"]').textContent`), /Audiovisual/)
     const before = await evaluate(`getComputedStyle(document.querySelector('[class*="disc"]')).transform`)
     await evaluate(`new Promise(resolve => setTimeout(resolve, 120))`)
     assert.notEqual(await evaluate(`getComputedStyle(document.querySelector('[class*="disc"]')).transform`), before, 'El giro sigue activo después de redimensionar')
@@ -247,7 +248,7 @@ try {
   // Cada carátula responde a un toque real después de desplazarla al viewport.
   await send('Emulation.setDeviceMetricsOverride', { width: 320, height: 568, deviceScaleFactor: 1, mobile: true })
   await settleLayout(320, 568)
-  for (const id of ['about', 'web', 'film', 'music', 'cv', 'contact']) {
+  for (const id of ['about', 'web', 'film', 'cv', 'contact']) {
     const point = await evaluate(`(() => {
       const el = document.querySelector('#record-${id}');
       el.scrollIntoView({block: 'center'});

@@ -48,7 +48,8 @@ export function HomePage() {
     setPlaying(true)
   }
   function explore() {
-    selectRecord(records[1])
+    const record = records.find(item => item.id === 'web')
+    if (record) selectRecord(record)
   }
   function selectEntry(entryId: string) {
     setSelection(current => current && collections[current.record.id].entries.some(entry => entry.id === entryId)
@@ -77,7 +78,7 @@ export function HomePage() {
             <a className={styles.monogram} href="#contenido" aria-label="Raisa Ochoa, inicio"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M3 16v4m5-11v18m5-23v28m5-18v8m5-14v20m5-17v14m5-10v6" /></svg></a>
             <nav aria-label="Navegación principal">
               <a href="#contenido" aria-current={!selected ? 'page' : undefined}>Inicio</a>
-              {[records[0], records[1], records[4], records[5]].map(record => <button type="button" key={record.id} onClick={() => selectRecord(record)} aria-pressed={selected?.id === record.id}>{record.id === 'web' ? 'Proyectos' : record.id === 'cv' ? 'CV' : record.title}</button>)}
+              {records.filter(record => ['about', 'web', 'cv', 'contact'].includes(record.id)).map(record => <button type="button" key={record.id} onClick={() => selectRecord(record)} aria-pressed={selected?.id === record.id}>{record.id === 'web' ? 'Proyectos' : record.id === 'cv' ? 'CV' : record.title}</button>)}
             </nav>
           </header>
           <div className={styles.intro}><Introduction onExplore={explore} /></div>

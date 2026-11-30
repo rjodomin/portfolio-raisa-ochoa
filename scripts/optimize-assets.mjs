@@ -3,6 +3,14 @@
 import { access, writeFile } from 'node:fs/promises'
 import { sleevePlacement } from '../src/data/scene.ts'
 
+// Los recortes siguen tomando sus posiciones originales en la fotografía,
+// aunque las fundas se hayan desplazado en la escena interactiva.
+const sourcePlacement = {
+  ...sleevePlacement,
+  cv: { ...sleevePlacement.cv, x: 64.8 },
+  contact: { ...sleevePlacement.contact, x: 81.8 },
+}
+
 const targets = await (await fetch('http://127.0.0.1:9222/json')).json()
 const socket = new WebSocket(targets.find(target => target.type === 'page').webSocketDebuggerUrl)
 await new Promise(resolve => socket.addEventListener('open', resolve, { once: true }))
@@ -42,7 +50,7 @@ try {
     console.log(`${name}.webp: ${Math.round(bytes.length / 1024)} KiB`)
   }
   for (const variant of ['room', 'day', 'cloudy', 'night']) {
-  for (const [section, placement] of Object.entries(sleevePlacement)) {
+  for (const [section, placement] of Object.entries(sourcePlacement)) {
     const expression = `(async () => {
       const image = new Image();
       image.src = '/src/assets/reference-${variant}.png';

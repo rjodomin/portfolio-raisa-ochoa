@@ -82,7 +82,7 @@ export function ProjectCarousel({ entries, activeId, onSelect, onDetail, webProj
         </button>}
       </li>)}
     </ul>
-    <div className={styles.bottom}>
+   <div className={styles.bottom}>
       <div className={styles.dots} aria-label="Elegir carátula">{multiple && entries.map(entry =>
         <button type="button" key={entry.id} aria-label={`Ir a ${entry.title}`} aria-pressed={entry.id === activeId} onClick={() => onSelect(entry.id)}><span /></button>)}</div>
       <button type="button" className={styles.detail} data-open-detail onClick={onDetail}>Abrir ficha <span aria-hidden="true">↗</span></button>
