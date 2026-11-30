@@ -27,12 +27,17 @@
 @media (max-width: 900px), (max-aspect-ratio: 23/20) {
   .page { display: block; height: auto; min-height: 100svh; }
   .main { display: block; }
-  .header { position: relative; top: auto; left: auto; right: auto; background: #f2e6d5; color: #282d25; padding: .8rem 4%; padding-right: 4rem; gap: .7rem; min-height: 64px; }
+  .header { position: relative; top: auto; left: auto; right: auto; background: #f2e6d5; color: #282d25; padding: .8rem 4%; padding-right: 9.5rem; gap: .7rem; min-height: 64px; }
   .monogram { width: 24px; height: 24px; flex-shrink: 0; color: #282d25; }
   .header nav { gap: .8rem; margin: 0; flex-wrap: wrap; justify-content: center; }
   .header nav button, .header nav a { font-size: .7rem; min-height: 44px; }
   .intro { position: relative; inset: auto; width: 100%; color: #22271f; padding: 2rem 7% 2.5rem; background: radial-gradient(ellipse at 0 0, #fff0d3, #eed6b9); }
   .objects { --crop-scale: 1.6666667; --crop-offset: 66.66667%; }
+}
+@media (max-width: 600px) {
+  .header { display: grid; grid-template-columns: 24px minmax(0, 1fr); grid-template-rows: 44px auto; gap: 0; padding: .6rem 4% .3rem; }
+  .header nav { grid-column: 1 / -1; justify-content: space-between; flex-wrap: nowrap; gap: .3rem; }
+  .header nav button, .header nav a { font-size: .65rem; }
 }
 
 

@@ -1,10 +1,10 @@
 import { audiovisualContent } from '../data/audiovisual'
+import { useLanguage } from '../i18n/LanguageContext'
 import styles from './AudiovisualPanel.module.css'
 
 export function AudiovisualPanel() {
-  // El resto de paneles también utiliza español hasta conectar el selector global.
-  const locale = 'es'
-  const content = audiovisualContent[locale]
+  const { language } = useLanguage()
+  const content = audiovisualContent[language]
 
   return <div className={styles.content}>
     <svg className={styles.icon} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">

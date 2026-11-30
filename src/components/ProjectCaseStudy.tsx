@@ -1,4 +1,5 @@
 import type { WebProject } from '../data/webProjects'
+import { useLanguage } from '../i18n/LanguageContext'
 import { ProjectLogo } from './ProjectLogo'
 import { ProjectGallery } from './ProjectGallery'
 import styles from './ProjectCaseStudy.module.css'
@@ -17,50 +18,52 @@ const text = {
 type Props = { project: WebProject; number: number; onBack: () => void }
 
 export function ProjectCaseStudy({ project, number, onBack }: Props) {
+  const { language } = useLanguage()
+  const localized = (value: { es: string; en?: string }) => value[language] ?? value.es
   const study = project.caseStudy
   if (!study) return null
-  const labels = text.es
+  const labels = text[language]
  const evidence = study.technicalImages
 
   return <article className={styles.study} data-project-detail={project.id}>
     <button className={styles.back} type="button" data-back-to-projects onClick={onBack}>← {labels.back}</button>
     <header className={styles.header}>
-      <ProjectLogo src={project.logo} title={project.name.es} className={styles.logo} />
+      <ProjectLogo src={project.logo} title={localized(project.name)} className={styles.logo} />
       <div className={styles.heading}>
         <p className={styles.eyebrow}>{String(number).padStart(2, '0')} / {labels.collection}</p>
-        <h2 id="project-detail-title">{project.name.es}</h2>
-        <p className={styles.subtitle}>{study.subtitle.es}</p>
+        <h2 id="project-detail-title">{localized(project.name)}</h2>
+        <p className={styles.subtitle}>{localized(study.subtitle)}</p>
         <ul className={styles.meta}>
-          {[study.projectType, study.role, study.area].map(item => <li key={item.es}>{item.es}</li>)}
+          {[study.projectType, study.role, study.area].map(item => <li key={item.es}>{localized(item)}</li>)}
         </ul>
       </div>
     </header>
-    <p className={styles.lead}>{project.summary.es}</p>
+    <p className={styles.lead}>{localized(project.summary)}</p>
     {study.gallery.length > 0 && <ProjectGallery images={study.gallery} />}
     <section className={styles.section}>
       <h3>{labels.about}</h3>
-      {study.description.map(item => <p key={item.es}>{item.es}</p>)}
+      {study.description.map(item => <p key={item.es}>{localized(item)}</p>)}
       <dl className={styles.facts}>
-        <div><dt>{labels.category}</dt><dd>{study.category.es}</dd></div>
-        <div><dt>{labels.context}</dt><dd>{study.context.es}</dd></div>
-        <div><dt>{labels.status}</dt><dd>{study.status.es}</dd></div>
+        <div><dt>{labels.category}</dt><dd>{localized(study.category)}</dd></div>
+        <div><dt>{labels.context}</dt><dd>{localized(study.context)}</dd></div>
+        <div><dt>{labels.status}</dt><dd>{localized(study.status)}</dd></div>
       </dl>
     </section>
     <section className={`${styles.section} ${styles.participation}`}>
       <h3>{labels.participation}</h3>
-      {study.participation.map(item => <p key={item.es}>{item.es}</p>)}
+      {study.participation.map(item => <p key={item.es}>{localized(item)}</p>)}
     </section>
     <section className={styles.section}>
       <h3>{labels.contributions}</h3>
       <ul className={styles.contributions}>{study.contributions.map((item, index) => <li key={item.title.es}>
         <span className={styles.icon} aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
-        <div><h4>{item.title.es}</h4><p>{item.description.es}</p></div>
+        <div><h4>{localized(item.title)}</h4><p>{localized(item.description)}</p></div>
       </li>)}</ul>
     </section>
     <section className={styles.section}>
       <h3>{labels.technologies}</h3>
       <div className={styles.technologyGroups}>{study.technologyGroups.map(group => <div key={group.title.es}>
-        <h4>{group.title.es}</h4><ul className={styles.tags}>{group.items.map(item => <li className={['HTML5', 'CSS3', 'JavaScript', 'Node.js', 'Express.js', 'PostgreSQL'].includes(item) ? styles.primaryTag : undefined} key={item}>{item}</li>)}</ul>
+        <h4>{localized(group.title)}</h4><ul className={styles.tags}>{group.items.map(item => <li className={['HTML5', 'CSS3', 'JavaScript', 'Node.js', 'Express.js', 'PostgreSQL'].includes(item) ? styles.primaryTag : undefined} key={item}>{item}</li>)}</ul>
       </div>)}</div>
     </section>
     {evidence.length > 0 && (
@@ -75,8 +78,8 @@ export function ProjectCaseStudy({ project, number, onBack }: Props) {
           </span>
 
           <div>
-            <h4>{item.title.es}</h4>
-            <p>{item.description.es}</p>
+            <h4>{localized(item.title)}</h4>
+            <p>{localized(item.description)}</p>
           </div>
         </li>
       ))}

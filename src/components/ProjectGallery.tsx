@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { useLanguage } from '../i18n/LanguageContext'
 import styles from './ProjectGallery.module.css'
 
 export type GalleryImage = {
@@ -7,12 +8,10 @@ export type GalleryImage = {
   description: { es: string; en?: string }
 }
 
-// Keep interface labels together for the future global language selector.
 const labels = {
   es: { previous: 'Imagen anterior', next: 'Imagen siguiente', open: 'Ampliar imagen', close: 'Cerrar visor', goTo: 'Ir a la imagen', gallery: 'Galería de capturas', viewer: 'Visor de imágenes' },
   en: { previous: 'Previous image', next: 'Next image', open: 'Enlarge image', close: 'Close viewer', goTo: 'Go to image', gallery: 'Screenshot gallery', viewer: 'Image viewer' },
 }
-const text = labels.es
 
 function useSwipe(onPrevious: () => void, onNext: () => void) {
   const start = useRef<{ x: number; y: number } | null>(null)
@@ -39,7 +38,11 @@ function useSwipe(onPrevious: () => void, onNext: () => void) {
 type ViewerProps = { images: GalleryImage[]; index: number; onClose: () => void }
 
 export function ImageViewer({ images, index, onClose }: ViewerProps) {
+  const { language, registerModalLanguageTarget } = useLanguage()
+  const text = labels[language]
+  const localized = (value: { es: string; en?: string }) => value[language] ?? value.es
   const dialog = useRef<HTMLDialogElement>(null)
+  const languageTarget = useRef<HTMLDivElement>(null)
   const [current, setCurrent] = useState(index)
   const previous = () => setCurrent(value => (value - 1 + images.length) % images.length)
   const next = () => setCurrent(value => (value + 1) % images.length)
@@ -49,11 +52,13 @@ export function ImageViewer({ images, index, onClose }: ViewerProps) {
     const element = dialog.current
     const trigger = document.activeElement instanceof HTMLElement ? document.activeElement : null
     element?.showModal()
+    const unregister = languageTarget.current ? registerModalLanguageTarget(languageTarget.current) : undefined
     return () => {
+      unregister?.()
       if (element?.open) element.close()
       if (trigger?.isConnected) trigger.focus()
     }
-  }, [])
+  }, [registerModalLanguageTarget])
 
   const image = images[current]
   if (!image) return null
@@ -65,20 +70,23 @@ export function ImageViewer({ images, index, onClose }: ViewerProps) {
     }}>
     <div className={styles.viewerHeader}>
       <span>{current + 1} / {images.length}</span>
-      <button type="button" className={styles.viewerButton} onClick={onClose} aria-label={text.close}>×</button>
+      <div className={styles.viewerActions}><div ref={languageTarget} /><button type="button" className={styles.viewerButton} onClick={onClose} aria-label={text.close}>×</button></div>
     </div>
     <div className={styles.viewerImage} {...swipe}>
-      <img src={image.src} alt={image.description.es} />
+      <img src={image.src} alt={localized(image.description)} />
     </div>
     <div className={styles.viewerFooter}>
       {images.length > 1 && <button type="button" className={styles.viewerButton} onClick={previous} aria-label={text.previous}>←</button>}
-      <div aria-live="polite"><strong>{image.title.es}</strong><p>{image.description.es}</p></div>
+      <div aria-live="polite"><strong>{localized(image.title)}</strong><p>{localized(image.description)}</p></div>
       {images.length > 1 && <button type="button" className={styles.viewerButton} onClick={next} aria-label={text.next}>→</button>}
     </div>
   </dialog>
 }
 
 export function ProjectGallery({ images }: { images: GalleryImage[] }) {
+  const { language } = useLanguage()
+  const text = labels[language]
+  const localized = (value: { es: string; en?: string }) => value[language] ?? value.es
   const [current, setCurrent] = useState(0)
   const [viewerOpen, setViewerOpen] = useState(false)
   const previous = () => setCurrent(value => (value - 1 + images.length) % images.length)
@@ -87,8 +95,8 @@ export function ProjectGallery({ images }: { images: GalleryImage[] }) {
   const image = images[current]
   if (!image) return null
   return <div className={styles.gallery} role="region" aria-label={text.gallery}>
-    <button type="button" className={styles.imageButton} onClick={() => setViewerOpen(true)} aria-label={`${text.open}: ${image.title.es}`} {...swipe}>
-      <img src={image.src} alt={image.description.es} loading={current === 0 ? 'eager' : 'lazy'} />
+    <button type="button" className={styles.imageButton} onClick={() => setViewerOpen(true)} aria-label={`${text.open}: ${localized(image.title)}`} {...swipe}>
+      <img src={image.src} alt={localized(image.description)} loading={current === 0 ? 'eager' : 'lazy'} />
       <span className={styles.enlarge} aria-hidden="true">↗</span>
     </button>
     <div className={styles.navigation}>
@@ -97,9 +105,9 @@ export function ProjectGallery({ images }: { images: GalleryImage[] }) {
       <button type="button" onClick={next} aria-label={text.next}>→</button>
     </div>
     <div className={styles.dots} aria-label={text.gallery}>
-      {images.map((item, itemIndex) => <button key={item.src} type="button" className={styles.dot} aria-label={`${text.goTo} ${itemIndex + 1}: ${item.title.es}`} aria-current={itemIndex === current ? 'true' : undefined} onClick={() => setCurrent(itemIndex)} />)}
+      {images.map((item, itemIndex) => <button key={item.src} type="button" className={styles.dot} aria-label={`${text.goTo} ${itemIndex + 1}: ${localized(item.title)}`} aria-current={itemIndex === current ? 'true' : undefined} onClick={() => setCurrent(itemIndex)} />)}
     </div>
-    <div className={styles.caption} aria-live="polite"><h4>{image.title.es}</h4><p>{image.description.es}</p></div>
+    <div className={styles.caption} aria-live="polite"><h4>{localized(image.title)}</h4><p>{localized(image.description)}</p></div>
     {viewerOpen && <ImageViewer images={images} index={current} onClose={() => setViewerOpen(false)} />}
   </div>
 }

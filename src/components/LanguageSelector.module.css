@@ -1,0 +1,4 @@
+.languages { display: flex; border-radius: 22px; background: #29241cdb; color: #fff7e8; }
+.languages button { min-width: 44px; min-height: 44px; padding: 0 .4rem; border: 0; border-radius: 20px; background: transparent; color: inherit; font: inherit; font-size: .7rem; cursor: pointer; }
+.languages button[aria-pressed='true'] { background: #f3e7d2; color: #29241c; }
+.languages button:focus-visible { outline: 2px solid #fff0ce; outline-offset: 2px; }

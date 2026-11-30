@@ -1,5 +1,6 @@
 import previewEs from '../assets/cv/preview-es.png'
 import previewEn from '../assets/cv/preview-en.png'
+import type { Language } from '../i18n/LanguageContext'
 
 // Archivos existentes en public/: se conservan sus nombres y rutas originales.
 export const cvFiles = {
@@ -7,6 +8,7 @@ export const cvFiles = {
   en: `${import.meta.env.BASE_URL}assets/cv/CV_Raisa_Ochoa_EN.pdf.pdf`,
 } as const
 export const cvPreviews = { es: previewEs, en: previewEn } as const
+export const cvDownloadNames = { es: 'CV_Raisa_Ochoa_ES.pdf', en: 'CV_Raisa_Ochoa_EN.pdf' } as const
 
 type CvContent = {
   eyebrow: string; title: string; subtitle: string; view: string; download: string
@@ -21,8 +23,8 @@ type CvContent = {
   trainingTitle: string; training: string[]
 }
 
-// Experiencia y formación basadas en los CV existentes; textos preparados para el selector global.
-export const cvContent: Record<'es' | 'en', CvContent> = {
+// Experiencia y formación basadas en los CV existentes.
+export const cvContent: Record<Language, CvContent> = {
   es: {
     eyebrow: 'MI TRAYECTORIA', title: 'Currículum y experiencia', subtitle: 'Desarrollo web y Comunicación Audiovisual', view: 'Ver CV', download: 'Descargar CV',
     profileTitle: 'Perfil profesional', profile: [
@@ -71,8 +73,8 @@ export const cvContent: Record<'es' | 'en', CvContent> = {
       { period: '2024 – 2025', role: 'Shift supervisor', organization: 'BomBon Boss' },
     ],
     educationTitle: 'Education', education: [
-      { period: '2024 – 2026', degree: 'Técnico Superior en Desarrollo de Aplicaciones Web (DAW)', institution: 'MEDAC Sevilla' },
-      { degree: 'Técnico Superior en Iluminación, Captación y Tratamiento de Imagen (Bilingüe)', institution: 'IES Albayzín, Granada' },
+      { period: '2024 – 2026', degree: 'Higher Technician in Web Application Development (DAW)', institution: 'MEDAC Sevilla' },
+      { degree: 'Higher Technician in Lighting, Image Capture and Processing (Bilingual)', institution: 'IES Albayzín, Granada' },
     ],
     technicalTitle: 'Technical skills', technicalGroups: [
       { title: 'Languages and web technologies', items: ['JavaScript', 'TypeScript', 'PHP', 'SQL', 'HTML5', 'CSS3', 'Java', 'Python'] },

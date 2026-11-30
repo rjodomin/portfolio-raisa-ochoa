@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react'
 import type { CollectionEntry } from '../data/collections'
+import { useLanguage } from '../i18n/LanguageContext'
 import { ProjectLogo } from './ProjectLogo'
 import styles from './ProjectCarousel.module.css'
 
@@ -9,6 +10,10 @@ type Props = {
 }
 
 export function ProjectCarousel({ entries, activeId, onSelect, onDetail, webProjects = false, onOpenEntry }: Props) {
+  const { language } = useLanguage()
+  const text = language === 'es'
+    ? { collection: 'Colección de carátulas', carousel: 'carrusel', previous: 'Carátula anterior', next: 'Carátula siguiente', open: 'Abrir ficha de', select: 'Seleccionar', provisional: 'Arte provisional', choose: 'Elegir carátula', go: 'Ir a', detail: 'Abrir ficha' }
+    : { collection: 'Cover collection', carousel: 'carousel', previous: 'Previous cover', next: 'Next cover', open: 'Open project details for', select: 'Select', provisional: 'Provisional artwork', choose: 'Choose a cover', go: 'Go to', detail: 'Open project' }
   const track = useRef<HTMLUListElement>(null)
   const userScrolling = useRef(false)
   const settleTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
@@ -49,7 +54,7 @@ export function ProjectCarousel({ entries, activeId, onSelect, onDetail, webProj
     }, 180)
   }
 
-  return <div className={styles.carousel} role="region" aria-label="Colección de carátulas" aria-roledescription="carrusel">
+  return <div className={styles.carousel} role="region" aria-label={text.collection} aria-roledescription={text.carousel}>
     <div className={styles.toolbar}>
       <span aria-live="polite" aria-atomic="true">{String(index + 1).padStart(2, '0')} / {String(entries.length).padStart(2, '0')}</span>
       {multiple && (
@@ -61,13 +66,13 @@ export function ProjectCarousel({ entries, activeId, onSelect, onDetail, webProj
         <div className={styles.arrows}>
           <button
             type="button"
-            aria-label="Carátula anterior"
+            aria-label={text.previous}
             onClick={() => move(-1)}
           >←</button>
 
           <button
             type="button"
-            aria-label="Carátula siguiente"
+            aria-label={text.next}
             onClick={() => move(1)}
           >→</button>
         </div>
@@ -86,27 +91,27 @@ export function ProjectCarousel({ entries, activeId, onSelect, onDetail, webProj
       }}>
       {entries.map((entry, i) => <li key={entry.id} className={styles.item}>
         {webProjects ? <button type="button" className={styles.cover} data-active={entry.id === activeId}
-          aria-label={`Abrir ficha de ${entry.title}`} onClick={() => onOpenEntry?.(entry.id)} data-project={entry.id}>
+          aria-label={`${text.open} ${entry.title}`} onClick={() => onOpenEntry?.(entry.id)} data-project={entry.id}>
           <ProjectLogo src={entry.image} title={entry.title} className={styles.webLogo} />
           <span className={styles.coverTitle}>{entry.title}</span>
           <span className={styles.coverNumber}>{String(i + 1).padStart(2, '0')} / RAISA OCHOA</span>
         </button> : <button type="button" className={styles.cover} aria-pressed={entry.id === activeId}
-          aria-label={`Seleccionar ${entry.title}`} onClick={() => onSelect(entry.id)} data-project={entry.id}>
+          aria-label={`${text.select} ${entry.title}`} onClick={() => onSelect(entry.id)} data-project={entry.id}>
           <img src={entry.image} alt="" draggable="false" />
           <span className={styles.coverTitle}>{entry.title}</span>
           <span className={styles.coverNumber}>{String(i + 1).padStart(2, '0')} / RAISA OCHOA</span>
-          {entry.provisional && <span className={styles.provisional}>Arte provisional</span>}
+          {entry.provisional && <span className={styles.provisional}>{text.provisional}</span>}
         </button>}
       </li>)}
     </ul>
    <div className={styles.bottom}>
       {multiple && (
-  <div className={styles.dots} aria-label="Elegir carátula">
+  <div className={styles.dots} aria-label={text.choose}>
     {entries.map(entry => (
       <button
         type="button"
         key={entry.id}
-        aria-label={`Ir a ${entry.title}`}
+        aria-label={`${text.go} ${entry.title}`}
         aria-pressed={entry.id === activeId}
         onClick={() => onSelect(entry.id)}
       >
@@ -115,7 +120,7 @@ export function ProjectCarousel({ entries, activeId, onSelect, onDetail, webProj
     ))}
   </div>
 )}
-      <button type="button" className={styles.detail} data-open-detail onClick={onDetail}>Abrir ficha <span aria-hidden="true">↗</span></button>
+      <button type="button" className={styles.detail} data-open-detail onClick={onDetail}>{text.detail} <span aria-hidden="true">↗</span></button>
     </div>
   </div>
 }

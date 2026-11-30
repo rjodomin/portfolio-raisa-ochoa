@@ -1,9 +1,9 @@
-import { cvContent, cvFiles, cvPreviews } from '../data/cv'
+import { cvContent, cvDownloadNames, cvFiles, cvPreviews } from '../data/cv'
+import { useLanguage } from '../i18n/LanguageContext'
 import styles from './CvPanel.module.css'
 
 export function CvPanel() {
-  // Ready to use the global language once it is available.
-  const locale = 'es'
+  const { language: locale } = useLanguage()
   const content = cvContent[locale]
   const cvFile = cvFiles[locale]
   const filename = cvFile.split('/').pop() ?? 'CV.pdf'
@@ -18,7 +18,7 @@ export function CvPanel() {
       </a>
       <div className={styles.documentLinks}>
         <a className={styles.view} href={cvFile} target="_blank" rel="noopener noreferrer">{content.view}<span aria-hidden="true">↗</span></a>
-        <a className={styles.download} href={cvFile} download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 3v12m-4-4 4 4 4-4M4 17v3h16v-3" /></svg>{content.download}</a>
+        <a className={styles.download} href={cvFile} download={cvDownloadNames[locale]}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 3v12m-4-4 4 4 4-4M4 17v3h16v-3" /></svg>{content.download}</a>
       </div>
     </aside>
     <div className={styles.content} role="region" aria-label={content.profileTitle} tabIndex={0}>

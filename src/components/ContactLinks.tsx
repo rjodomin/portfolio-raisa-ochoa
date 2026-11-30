@@ -1,13 +1,6 @@
 import styles from './ContactLinks.module.css'
-import { cvFiles } from '../data/cv'
-
-// Los datos de contacto se pueden actualizar aquí sin cambiar la presentación.
-const contactLinks = [
-  { title: 'Escríbeme', subtitle: 'raisa.j.ochoa@gmail.com', href: 'mailito:raisa.j.ochoa@gmail.com', icon: 'email' },
-  { title: 'GitHub', subtitle: 'Explora mi código y repositorios', href: 'https://github.com/rjodomin', icon: 'github', external: true },
-  { title: 'LinkdIn', subtitle: 'Conecta conmigo profesionalmente', href: 'https://www.linkedin.com/in/raisa-julia-ochoa', icon: 'linkedin', external: true },
-  { title: 'Mi CV', subtitle: 'Échale un ojo o descarga mi CV', href: cvFiles.en, icon: 'document', external: true },
-] as const
+import { contactLabels, contactLinks } from '../data/contact'
+import { useLanguage } from '../i18n/LanguageContext'
 
 type ContactIcon = (typeof contactLinks)[number]['icon']
 
@@ -35,14 +28,17 @@ function Icon({ name }: { name: ContactIcon }) {
 }
 
 export function ContactLinks() {
-  return <div className={styles.links} aria-label="Canales de contacto">
-    {contactLinks.map(link => <a key={link.title} className={styles.link} href={link.href}
+  const { language } = useLanguage()
+  const labels = contactLabels[language]
+
+  return <div className={styles.links} aria-label={labels.channels}>
+    {contactLinks.map(link => <a key={link.icon} className={styles.link} href={typeof link.href === 'string' ? link.href : link.href[language]}
       target={'external' in link && link.external ? '_blank' : undefined}
       rel={'external' in link && link.external ? 'noopener noreferrer' : undefined}>
       <span className={styles.icon}><Icon name={link.icon} /></span>
-      <span className={styles.text}><span className={styles.title}>{link.title}</span><span className={styles.subtitle}>{link.subtitle}</span></span>
+      <span className={styles.text}><span className={styles.title}>{link.title[language]}</span><span className={styles.subtitle}>{link.subtitle[language]}</span></span>
       <span className={styles.arrow} aria-hidden="true">↗</span>
-      {'external' in link && link.external && <span className={styles.srOnly}> (se abre en una pestaña nueva)</span>}
+      {'external' in link && link.external && <span className={styles.srOnly}>{labels.newTab}</span>}
     </a>)}
   </div>
 }

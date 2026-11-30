@@ -14,9 +14,8 @@ const screenshot = (filename: string, title: LocalizedText, description: Localiz
 }
 const existingImages = (items: (ProjectImage | undefined)[]): ProjectImage[] => items.filter((item): item is ProjectImage => !!item)
 
-// Textos agrupados por idioma para facilitar la incorporación de un selector.
-// Añade traducciones a `en` cuando estén disponibles; no son obligatorias.
-export type LocalizedText = { es: string; en?: string }
+// Textos agrupados por idioma; los nombres propios pueden compartirse entre ambos.
+export type LocalizedText = { es: string; en: string }
 export type ProjectImage = { src: string; title: LocalizedText; description: LocalizedText }
 export type ProjectCaseStudy = {
   subtitle: LocalizedText
@@ -57,7 +56,7 @@ export type WebProject = {
 export const webProjects: WebProject[] = [
   {
     id: 'aula-circular', color: '#eaa8b4', logo: logo('logo-aula-circular.png'),
-    name: { es: 'Aula Circular' },
+    name: { es: 'Aula Circular', en: 'Aula Circular' },
     summary: {
       es: 'Plataforma web colaborativa para la gestión, reutilización e intercambio de recursos educativos, que facilita el acceso a materiales y documentación entre alumnado y profesorado dentro de una comunidad educativa.',
       en: 'A collaborative web platform for managing, reusing and exchanging educational resources, making materials and documentation accessible to students and teachers across an educational community.',
@@ -120,14 +119,14 @@ export const webProjects: WebProject[] = [
   },
   {
     id: 'framework', color: '#eaa8b4', logo: logo('logo-framework.png'),
-    name: { es: 'FRAMEWORK — Production Management' },
-    summary: { es: 'Información del proyecto pendiente de incorporar.' },
+    name: { es: 'FRAMEWORK — Production Management', en: 'FRAMEWORK — Production Management' },
+    summary: { es: 'Información del proyecto pendiente de incorporar.', en: 'Project information coming soon.' },
   },
   {
     id: 'portfolio', color: '#b3caa0', logo: logo('logo-portfolio-vinilos.png'),
-    name: { es: 'Portfolio interactivo de vinilos' },
-    summary: { es: 'Una habitación interactiva para explorar este portfolio mediante vinilos.' },
-    description: { es: 'Portfolio personal de Raisa Ochoa desarrollado con React, TypeScript y Vite. Integra carátulas interactivas, un tocadiscos animado, iluminación ambiental y una lámpara que se puede encender y apagar. La escena utiliza fotografías y controles HTML sobre un plano de coordenadas compartido.' },
+    name: { es: 'Portfolio interactivo de vinilos', en: 'Interactive vinyl portfolio' },
+    summary: { es: 'Una habitación interactiva para explorar este portfolio mediante vinilos.', en: 'An interactive room for exploring this portfolio through vinyl records.' },
+    description: { es: 'Portfolio personal de Raisa Ochoa desarrollado con React, TypeScript y Vite. Integra carátulas interactivas, un tocadiscos animado, iluminación ambiental y una lámpara que se puede encender y apagar. La escena utiliza fotografías y controles HTML sobre un plano de coordenadas compartido.', en: 'Raisa Ochoa’s personal portfolio, built with React, TypeScript and Vite. It features interactive record covers, an animated record player, ambient lighting and a lamp that can be switched on and off. The scene uses photographs and HTML controls on a shared coordinate plane.' },
     technologies: ['React', 'TypeScript', 'Vite', 'CSS Modules', 'ResizeObserver'],
   },
 ]

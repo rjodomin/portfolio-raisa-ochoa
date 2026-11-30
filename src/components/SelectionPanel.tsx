@@ -2,7 +2,9 @@ import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import type { PortfolioRecord } from '../data/records'
 import type { AmbientMode } from '../data/ambient'
-import { collections } from '../data/collections'
+import { getCollections } from '../data/collections'
+import { getRecordTitle } from '../data/records'
+import { useLanguage } from '../i18n/LanguageContext'
 import { ProjectCarousel } from './ProjectCarousel'
 import { MiniVinylPlayer } from './MiniVinylPlayer'
 import { ProjectDetail } from './ProjectDetail'
@@ -21,9 +23,12 @@ type Props = {
 }
 
 export function SelectionPanel({ selected, activeId, playing, closing, mode, lampOn, onSelect, onToggle, onToggleLamp, onNavigate, onClose, onClosed }: Props) {
+  const { language, registerModalLanguageTarget } = useLanguage()
   const panel = useRef<HTMLElement>(null)
+  const languageTarget = useRef<HTMLDivElement>(null)
   const [detail, setDetail] = useState<'all' | 'entry' | null>(null)
-  const collection = collections[selected.id]
+  const collection = getCollections(language)[selected.id]
+  const selectedTitle = getRecordTitle(selected.id, language)
   const isContact = selected.id === 'contact'
   const isAbout = selected.id === 'about'
   const isCv = selected.id === 'cv'
@@ -33,6 +38,7 @@ export function SelectionPanel({ selected, activeId, playing, closing, mode, lam
   const move = (direction: number) => onSelect(collection.entries[(index + direction + collection.entries.length) % collection.entries.length].id)
 
   useEffect(() => { panel.current?.focus({ preventScroll: true }) }, [])
+  useEffect(() => languageTarget.current ? registerModalLanguageTarget(languageTarget.current) : undefined, [registerModalLanguageTarget])
   useEffect(() => {
     function escape(event: KeyboardEvent) {
       if (event.key === 'Escape' && !detail && !closing) { event.preventDefault(); onClose() }
@@ -42,11 +48,12 @@ export function SelectionPanel({ selected, activeId, playing, closing, mode, lam
   }, [detail, closing, onClose])
 
   return createPortal(<section ref={panel} className={styles.panel} aria-labelledby="section-title"
-    aria-label={`Explorador de ${selected.title}`} data-explorer data-ambient={mode} data-closing={closing}
+    aria-label={language === 'es' ? `Explorador de ${selectedTitle}` : `Explore ${selectedTitle}`} data-explorer data-ambient={mode} data-closing={closing}
     data-about={isAbout} data-cv={isCv} data-audiovisual={isAudiovisual} tabIndex={-1} onAnimationEnd={event => { if (closing && event.target === event.currentTarget) onClosed() }}>
     <div className={styles.actions}>
-      <button type="button" aria-label={lampOn ? 'Apagar lámpara desde el panel' : 'Encender lámpara desde el panel'} aria-pressed={lampOn} onClick={onToggleLamp}>☼</button>
-      <button type="button" onClick={onClose} aria-label="Cerrar sección y retirar el vinilo">×</button>
+      <div ref={languageTarget} />
+      <button type="button" aria-label={language === 'es' ? (lampOn ? 'Apagar lámpara desde el panel' : 'Encender lámpara desde el panel') : (lampOn ? 'Turn the lamp off from the panel' : 'Turn the lamp on from the panel')} aria-pressed={lampOn} onClick={onToggleLamp}>☼</button>
+      <button type="button" onClick={onClose} aria-label={language === 'es' ? 'Cerrar sección y retirar el vinilo' : 'Close section and remove the record'}>×</button>
     </div>
     <div className={styles.layout} data-contact={isContact} data-about={isAbout} data-cv={isCv} data-audiovisual={isAudiovisual}>
       {isAbout ? <AboutPanel onNavigate={onNavigate} /> : isCv ? <CvPanel /> : isAudiovisual ? <AudiovisualPanel /> : <><div className={styles.introduction}>
@@ -56,12 +63,12 @@ export function SelectionPanel({ selected, activeId, playing, closing, mode, lam
         {!isContact && <><div className={styles.selected} aria-live="polite" aria-atomic="true">
           <h3>{active.title}</h3><p>{active.summary}</p>
         </div>
-        <button type="button" className={styles.action} data-open-catalogue onClick={() => setDetail(collection.entries.length > 1 ? 'all' : 'entry')}>{collection.entries.length > 1 ? 'Ver todos' : 'Ver ficha'} <span aria-hidden="true">→</span></button></>}
+        <button type="button" className={styles.action} data-open-catalogue onClick={() => setDetail(collection.entries.length > 1 ? 'all' : 'entry')}>{collection.entries.length > 1 ? (language === 'es' ? 'Ver todos' : 'View all') : (language === 'es' ? 'Ver ficha' : 'View project')} <span aria-hidden="true">→</span></button></>}
       </div>
       {isContact ? <ContactLinks /> : <ProjectCarousel entries={collection.entries} activeId={activeId} onSelect={onSelect}
         onDetail={() => setDetail('entry')} webProjects={selected.id === 'web'}
         onOpenEntry={id => { onSelect(id); setDetail('entry') }} />}</>}
-      <MiniVinylPlayer playing={playing} color={active.color} title={isAbout || isCv || isAudiovisual ? selected.title : active.title}
+      <MiniVinylPlayer playing={playing} color={active.color} title={isAbout || isCv || isAudiovisual ? selectedTitle : active.title}
         multiple={collection.entries.length > 1} onToggle={onToggle} onPrevious={() => move(-1)} onNext={() => move(1)} />
     </div>
     {detail && <ProjectDetail entry={active} collection={collection} catalogue={detail === 'all'}

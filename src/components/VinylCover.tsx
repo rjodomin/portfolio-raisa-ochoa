@@ -3,6 +3,9 @@ import type { PortfolioRecord } from '../data/records'
 import { sleevePlacement } from '../data/scene'
 import aboutCover from '../assets/about/cover-about.jpeg'
 import styles from './RecordShelf.module.css'
+import { getRecordTitle } from '../data/records'
+import { useLanguage } from '../i18n/LanguageContext'
+import { sceneText } from '../i18n/scene'
 
 const artwork = import.meta.glob('../assets/sleeve-*.webp', {
   eager: true, query: '?url', import: 'default',
@@ -15,6 +18,8 @@ type Props = {
 }
 
 export function VinylCover({ record, selected, onSelect }: Props) {
+  const { language } = useLanguage()
+  const title = getRecordTitle(record.id, language)
   const placement = sleevePlacement[record.id]
   const style = {
     left: `${placement.x}%`, top: `${placement.y}%`,
@@ -26,7 +31,7 @@ export function VinylCover({ record, selected, onSelect }: Props) {
     <button id={`record-${record.id}`} type="button"
       className={`${styles.cover} ${record.id === 'web' ? styles.webCover : ''} ${record.id === 'about' ? styles.aboutCover : ''} ${selected ? styles.selected : ''}`}
       style={style} aria-pressed={selected}
-      aria-label={`Seleccionar ${record.title}`} onClick={() => onSelect(record)}>
+      aria-label={`${sceneText[language].selectRecord} ${title}`} onClick={() => onSelect(record)}>
       <img className={styles.sleeve} src={artwork[`../assets/sleeve-${record.id}.webp`]} alt="" draggable="false" />
       {(['day', 'cloudy', 'night'] as const).map(variant => (
         <img
@@ -37,7 +42,7 @@ export function VinylCover({ record, selected, onSelect }: Props) {
         />
       ))}
       {record.id === 'about' && <img className={styles.aboutPhoto} src={aboutCover}
-        alt="Raisa Ochoa al aire libre en un paisaje rural" draggable="false" />}
+        alt={sceneText[language].portrait} draggable="false" />}
       {record.id === 'web' && (
         <svg className={styles.webEditor} viewBox="0 0 160 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
           <rect width="160" height="160" fill="#252a35" />
@@ -61,7 +66,7 @@ export function VinylCover({ record, selected, onSelect }: Props) {
       )}
       <span className={styles.caption}>
         <span className={styles.number}>{record.number}</span>
-        <span className={styles.title}>{record.title}</span>
+        <span className={styles.title}>{title}</span>
       </span>
       <span className={styles.arrow} aria-hidden="true">{selected ? '●' : '→'}</span>
     </button>

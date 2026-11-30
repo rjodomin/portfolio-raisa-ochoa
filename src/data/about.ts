@@ -1,3 +1,5 @@
+import type { Language } from '../i18n/LanguageContext'
+
 type AboutContent = {
   eyebrow: string
   title: string
@@ -10,8 +12,7 @@ type AboutContent = {
   caption: string
 }
 
-// Textos agrupados por idioma para facilitar su futura conexión al selector global.
-export const aboutContent: Record<'es' | 'en', AboutContent> = {
+export const aboutContent: Record<Language, AboutContent> = {
   es: {
     eyebrow: 'TECNOLOGÍA Y CREATIVIDAD',
     title: '¡Hola, soy Raisa!',

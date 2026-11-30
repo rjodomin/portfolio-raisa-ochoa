@@ -2,6 +2,8 @@
 import type { PortfolioRecord } from '../data/records'
 import { VinylCover } from './VinylCover'
 import styles from './RecordShelf.module.css'
+import { useLanguage } from '../i18n/LanguageContext'
+import { sceneText } from '../i18n/scene'
 
 const photographs = import.meta.glob('../assets/reference-{room,day,cloudy,night}.webp', {
   eager: true, query: '?url', import: 'default',
@@ -10,9 +12,10 @@ const photographs = import.meta.glob('../assets/reference-{room,day,cloudy,night
 type Props = { selected: PortfolioRecord | null; onSelect: (record: PortfolioRecord) => void }
 
 export function RecordShelf({ selected, onSelect }: Props) {
+  const { language } = useLanguage()
   const variants = ['room', 'day', 'cloudy', 'night'] as const
   return (
-    <section id="coleccion" className={styles.shelf} aria-label="Colección de secciones del portfolio">
+    <section id="coleccion" className={styles.shelf} aria-label={sceneText[language].collection}>
       {/* La fotografía original contiene las carátulas antiguas. La franja de pared
           y los discos proceden de cada variante de esa misma fotografía. */}
       <div className={styles.lowerWall} aria-hidden="true">

@@ -16,6 +16,7 @@
 .viewer[open] { display: flex; flex-direction: column; gap: .5rem; }
 .viewer::backdrop { background: #100b08e8; }
 .viewerHeader { display: flex; justify-content: space-between; align-items: center; flex-shrink: 0; font-size: .85rem; font-variant-numeric: tabular-nums; }
+.viewerActions { display: flex; align-items: center; gap: .75rem; }
 .viewerButton { border-color: #c5b7a4; }
 .viewerButton:hover { background: #ffffff20; }
 .viewerImage { display: flex; flex: 1 1 auto; align-items: center; justify-content: center; min-height: 0; touch-action: pan-y; }

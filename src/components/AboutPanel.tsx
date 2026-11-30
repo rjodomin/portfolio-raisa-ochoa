@@ -1,12 +1,13 @@
 import { aboutContent } from '../data/about'
+import { useLanguage } from '../i18n/LanguageContext'
 import portrait from '../assets/about/portrait-about.png'
 import styles from './AboutPanel.module.css'
 
 type Props = { onNavigate: (id: 'cv' | 'contact') => void }
 
 export function AboutPanel({ onNavigate }: Props) {
-  // The content is ready for the future global language selector.
-  const content = aboutContent.es
+  const { language } = useLanguage()
+  const content = aboutContent[language]
 
   return <>
     <figure className={styles.portrait}>

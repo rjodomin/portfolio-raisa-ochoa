@@ -7,3 +7,15 @@ export const records = [
 ] as const
 
 export type PortfolioRecord = (typeof records)[number]
+
+const englishTitles: Record<PortfolioRecord['id'], string> = {
+  about: 'About me',
+  web: 'Web projects',
+  film: 'Audiovisual',
+  cv: 'CV / Experience',
+  contact: 'Contact',
+}
+
+export function getRecordTitle(id: PortfolioRecord['id'], language: 'es' | 'en'): string {
+  return language === 'en' ? englishTitles[id] : records.find(record => record.id === id)!.title
+}

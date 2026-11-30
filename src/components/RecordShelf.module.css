@@ -33,5 +33,9 @@
   .arrow { width: 12px; height: 12px; font-size: 9px; right: 5%; bottom: 6%; }
   .caption { right: 14%; bottom: 6%; }
 }
+@media (max-width: 600px) {
+  .title { font-size: clamp(7px, 2vw, 9px); overflow-wrap: normal; }
+  .caption { left: 6%; right: 18%; }
+}
 @media (prefers-reduced-motion: reduce) { .cover, .sleeve, .aboutPhoto, .webEditor, .sceneFragment { transition: none; } .cover:hover, .cover.selected { transform: none; } }
 

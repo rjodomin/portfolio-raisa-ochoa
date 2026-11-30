@@ -4,6 +4,9 @@
   top: 2.8%;
   right: 2%;
   color: #fff7e8;
+  display: flex;
+  align-items: center;
+  gap: .25rem;
 }
 .control { position: relative; display: grid; place-items: center; width: 44px; height: 44px; cursor: pointer; }
 .control svg { width: 27px; height: 27px; fill: none; stroke: currentColor; stroke-width: 1.2; filter: drop-shadow(0 1px 3px #0006); }
