@@ -10,7 +10,6 @@ const images = import.meta.glob<string>(['../assets/projects/daw/aula-circular/*
 })
 const screenshot = (filename: string, title: LocalizedText, description: LocalizedText): ProjectImage | undefined => {
   const src = images[`../assets/projects/daw/aula-circular/screenshots/${filename}.png`]
-    ?? images[`../assets/projects/daw/aula-circular/${filename}.png`]
   return src ? { src, title, description } : undefined
 }
 const existingImages = (items: (ProjectImage | undefined)[]): ProjectImage[] => items.filter((item): item is ProjectImage => !!item)
@@ -33,7 +32,7 @@ export type ProjectCaseStudy = {
   contributions: { title: LocalizedText; description: LocalizedText }[]
   technologyGroups: { title: LocalizedText; items: string[] }[]
   gallery: ProjectImage[]
-  technicalImages: ProjectImage[]
+  technicalImages: { title: LocalizedText; description: LocalizedText }[]
   dataModel?: ProjectImage
 }
 
@@ -111,13 +110,12 @@ export const webProjects: WebProject[] = [
         screenshot('07-publicacion', { es: 'Publicación documental', en: 'Document publishing' }, { es: 'Herramientas de gestión y publicación de documentos académicos.', en: 'Tools for managing and publishing academic documents.' }),
         screenshot('08-responsive', { es: 'Diseño responsive', en: 'Responsive design' }, { es: 'Adaptación de la interfaz a dispositivos móviles para facilitar el acceso a los recursos educativos.', en: 'Interface adaptation to mobile devices to make educational resources easier to access.' }),
       ]),
-      technicalImages: existingImages([
-        screenshot('09-validaciones', { es: 'Validación de datos y archivos', en: 'Data and file validation' }, { es: 'Gestión de errores y validaciones destinadas a mejorar la seguridad, la integridad de los datos y la experiencia del usuario.', en: 'Error handling and validation intended to improve security, data integrity and user experience.' }),
-        screenshot('10-seguridad', { es: 'Seguridad y control de acceso', en: 'Security and access control' }, { es: 'Evidencia de la comprobación de permisos desde el servidor mediante respuestas HTTP ante operaciones restringidas.', en: 'Evidence of server-side permission checks through HTTP responses to restricted operations.' }),
-        screenshot('11-testing', { es: 'Pruebas automatizadas', en: 'Automated tests' }, { es: 'Ejecución de pruebas destinadas a comprobar el correcto funcionamiento de las funcionalidades y prevenir regresiones.', en: 'Execution of tests intended to verify that features work correctly and prevent regressions.' }),
-        screenshot('12-base-de-datos', { es: 'Diagrama entidad-relación', en: 'Entity-relationship diagram' }, { es: 'Representación de la estructura relacional de la base de datos PostgreSQL utilizada en Aula Circular, incluyendo las entidades del sistema y sus relaciones.', en: 'Representation of the PostgreSQL relational database structure used in Aula Circular, including system entities and their relationships.' }),
-      ]),
-      dataModel: screenshot('13-modelo-biblioteca-documentacion', { es: 'Modelo relacional de Biblioteca y Documentación', en: 'Library and Documentation relational model' }, { es: 'Modelo relacional de Biblioteca y Documentación.', en: 'Library and Documentation relational model.' }),
+      technicalImages: [
+        { title: { es: 'Validación de datos y archivos', en: 'Data and file validation' },  description: { es: 'Gestión de errores y validaciones destinadas a mejorar la seguridad, la integridad de los datos y la experiencia del usuario.', en: 'Error handling and validation intended to improve security, data integrity and user experience.' }},
+        { title: { es: 'Seguridad y control de acceso', en: 'Security and access control' },  description: { es: 'Evidencia de la comprobación de permisos desde el servidor mediante respuestas HTTP ante operaciones restringidas.', en: 'Evidence of server-side permission checks through HTTP responses to restricted operations.' }},
+        { title: { es: 'Pruebas automatizadas', en: 'Automated tests' },  description: { es: 'Ejecución de pruebas destinadas a comprobar el correcto funcionamiento de las funcionalidades y prevenir regresiones.', en: 'Execution of tests intended to verify that features work correctly and prevent regressions.' }},
+        { title: { es: 'Diagrama entidad-relación', en: 'Entity-relationship diagram' },  description: { es: 'Representación de la estructura relacional de la base de datos PostgreSQL utilizada en Aula Circular, incluyendo las entidades del sistema y sus relaciones.', en: 'Representation of the PostgreSQL relational database structure used in Aula Circular, including system entities and their relationships.' }},
+      ],      
     },
   },
   {

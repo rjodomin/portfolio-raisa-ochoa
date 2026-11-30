@@ -31,7 +31,10 @@ export const collections: Record<PortfolioRecord['id'], RecordCollection> = {
   web: {
     eyebrow: 'Proyectos destacados', title: 'Explora mis proyectos',
     description: 'Una colección de proyectos web para descubrir, carátula a carátula.',
-    entries: webProjects.map(project => ({
+    entries: webProjects
+    /** Para que sólo aparezca de momento aula circular */
+      .filter(project => project.id === 'aula-circular')
+      .map(project => ({
       id: project.id, title: project.name.es, summary: project.summary.es,
       description: project.description?.es ?? '', image: project.logo, imageNote: '',
       color: project.color, provisional: false, technologies: project.technologies,

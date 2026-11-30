@@ -1,7 +1,6 @@
-import { useState } from 'react'
 import type { WebProject } from '../data/webProjects'
 import { ProjectLogo } from './ProjectLogo'
-import { ImageViewer, ProjectGallery } from './ProjectGallery'
+import { ProjectGallery } from './ProjectGallery'
 import styles from './ProjectCaseStudy.module.css'
 
 const text = {
@@ -18,11 +17,10 @@ const text = {
 type Props = { project: WebProject; number: number; onBack: () => void }
 
 export function ProjectCaseStudy({ project, number, onBack }: Props) {
-  const [selectedImage, setSelectedImage] = useState<number | null>(null)
   const study = project.caseStudy
   if (!study) return null
   const labels = text.es
-  const evidence = [...study.technicalImages, ...(study.dataModel ? [study.dataModel] : [])]
+ const evidence = study.technicalImages
 
   return <article className={styles.study} data-project-detail={project.id}>
     <button className={styles.back} type="button" data-back-to-projects onClick={onBack}>← {labels.back}</button>
@@ -65,16 +63,26 @@ export function ProjectCaseStudy({ project, number, onBack }: Props) {
         <h4>{group.title.es}</h4><ul className={styles.tags}>{group.items.map(item => <li className={['HTML5', 'CSS3', 'JavaScript', 'Node.js', 'Express.js', 'PostgreSQL'].includes(item) ? styles.primaryTag : undefined} key={item}>{item}</li>)}</ul>
       </div>)}</div>
     </section>
-    {evidence.length > 0 && <section className={styles.section}>
-      <h3>{labels.technical}</h3>
-      <div className={styles.evidence}>{evidence.map((image, index) => <figure className={image.title.es === 'Diagrama entidad-relación' || image === study.dataModel ? styles.diagram : undefined} key={image.src}>
-        <button type="button" className={styles.imageButton} onClick={() => setSelectedImage(index)} aria-label={`${labels.open}: ${image.title.es}`}>
-          <img src={image.src} alt={image.description.es} loading="lazy" />
-          <span aria-hidden="true">↗</span>
-        </button>
-        <figcaption><h4>{image.title.es}</h4><p>{image.description.es}</p></figcaption>
-      </figure>)}</div>
-    </section>}
+    {evidence.length > 0 && (
+  <section className={styles.section}>
+    <h3>{labels.technical}</h3>
+
+    <ul className={styles.contributions}>
+      {evidence.map((item, index) => (
+        <li key={item.title.es}>
+          <span className={styles.icon} aria-hidden="true">
+            {String(index + 1).padStart(2, '0')}
+          </span>
+
+          <div>
+            <h4>{item.title.es}</h4>
+            <p>{item.description.es}</p>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </section>
+)}
     {(project.github || project.liveUrl) && <section className={styles.section}>
       <h3>{labels.links}</h3><div className={styles.links}>
         {project.github && <a href={project.github} target="_blank" rel="noopener noreferrer">{labels.repository} ↗</a>}
@@ -82,6 +90,5 @@ export function ProjectCaseStudy({ project, number, onBack }: Props) {
       </div>
     </section>}
     <button className={styles.back} type="button" onClick={onBack}>← {labels.back}</button>
-    {selectedImage !== null && <ImageViewer images={evidence} index={selectedImage} onClose={() => setSelectedImage(null)} />}
-  </article>
+   </article>
 }

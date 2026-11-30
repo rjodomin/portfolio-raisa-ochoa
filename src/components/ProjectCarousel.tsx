@@ -52,11 +52,28 @@ export function ProjectCarousel({ entries, activeId, onSelect, onDetail, webProj
   return <div className={styles.carousel} role="region" aria-label="Colección de carátulas" aria-roledescription="carrusel">
     <div className={styles.toolbar}>
       <span aria-live="polite" aria-atomic="true">{String(index + 1).padStart(2, '0')} / {String(entries.length).padStart(2, '0')}</span>
-      {multiple && <div className={styles.arrows}>
-        <button type="button" aria-label="Carátula anterior" onClick={() => move(-1)}>←</button>
-        <button type="button" aria-label="Carátula siguiente" onClick={() => move(1)}>→</button>
-      </div>}
-    </div>
+      {multiple && (
+      <div className={styles.toolbar}>
+        <span aria-live="polite" aria-atomic="true">
+          {String(index + 1).padStart(2, '0')} / {String(entries.length).padStart(2, '0')}
+        </span>
+
+        <div className={styles.arrows}>
+          <button
+            type="button"
+            aria-label="Carátula anterior"
+            onClick={() => move(-1)}
+          >←</button>
+
+          <button
+            type="button"
+            aria-label="Carátula siguiente"
+            onClick={() => move(1)}
+          >→</button>
+        </div>
+      </div>
+    )} </div>
+
     <ul ref={track} className={styles.track} onScroll={scrollSelection}
       onPointerDown={() => { userScrolling.current = true }} onWheel={() => { userScrolling.current = true }}
       onKeyDown={event => {
@@ -83,8 +100,21 @@ export function ProjectCarousel({ entries, activeId, onSelect, onDetail, webProj
       </li>)}
     </ul>
    <div className={styles.bottom}>
-      <div className={styles.dots} aria-label="Elegir carátula">{multiple && entries.map(entry =>
-        <button type="button" key={entry.id} aria-label={`Ir a ${entry.title}`} aria-pressed={entry.id === activeId} onClick={() => onSelect(entry.id)}><span /></button>)}</div>
+      {multiple && (
+  <div className={styles.dots} aria-label="Elegir carátula">
+    {entries.map(entry => (
+      <button
+        type="button"
+        key={entry.id}
+        aria-label={`Ir a ${entry.title}`}
+        aria-pressed={entry.id === activeId}
+        onClick={() => onSelect(entry.id)}
+      >
+        <span />
+      </button>
+    ))}
+  </div>
+)}
       <button type="button" className={styles.detail} data-open-detail onClick={onDetail}>Abrir ficha <span aria-hidden="true">↗</span></button>
     </div>
   </div>
