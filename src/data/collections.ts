@@ -26,17 +26,12 @@ export type RecordCollection = {
   description: string
   entries: CollectionEntry[]
 }
-// Only the three project names supplied by Raisa and facts from this checkout.
-// Art placeholders are deliberately labelled; no other projects are inspected.
 export const getCollections = (language: Language): Record<PortfolioRecord['id'], RecordCollection> => ({
   web: {
     eyebrow: language === 'es' ? 'Proyectos destacados' : 'Featured projects',
     title: language === 'es' ? 'Explora mis proyectos' : 'Explore my projects',
     description: language === 'es' ? 'Una colección de proyectos web para descubrir, carátula a carátula.' : 'A collection of web projects to explore, one record at a time.',
-    entries: webProjects
-    /** Para que sólo aparezca de momento aula circular */
-      .filter(project => project.id === 'aula-circular')
-      .map(project => ({
+    entries: webProjects.map(project => ({
       id: project.id, title: project.name[language], summary: project.summary[language],
       description: project.description?.[language] ?? '', image: project.logo, imageNote: '',
       color: project.color, provisional: false, technologies: project.technologies,

@@ -47,7 +47,7 @@ export function SelectionPanel({ selected, activeId, playing, closing, mode, lam
     return () => window.removeEventListener('keydown', escape)
   }, [detail, closing, onClose])
 
-  return createPortal(<section ref={panel} className={styles.panel} aria-labelledby="section-title"
+  return createPortal(<section ref={panel} className={`${styles.panel} warm-scrollbar`} aria-labelledby="section-title"
     aria-label={language === 'es' ? `Explorador de ${selectedTitle}` : `Explore ${selectedTitle}`} data-explorer data-ambient={mode} data-closing={closing}
     data-about={isAbout} data-cv={isCv} data-audiovisual={isAudiovisual} tabIndex={-1} onAnimationEnd={event => { if (closing && event.target === event.currentTarget) onClosed() }}>
     <div className={styles.actions}>

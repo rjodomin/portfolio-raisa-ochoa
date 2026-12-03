@@ -16,6 +16,22 @@ button, input, textarea, select { font: inherit; }
 img, svg { max-width: 100%; }
 ::selection { background: var(--color-selection); }
 
+/* Scrollbar shared by the CV and every internal portfolio surface. */
+.warm-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar-thumb) transparent;
+}
+
+.warm-scrollbar::-webkit-scrollbar { width: .55rem; height: .55rem; }
+.warm-scrollbar::-webkit-scrollbar-track { background: transparent; }
+.warm-scrollbar::-webkit-scrollbar-thumb {
+  border: 2px solid transparent;
+  border-radius: 999px;
+  background: var(--scrollbar-thumb);
+  background-clip: padding-box;
+}
+.warm-scrollbar::-webkit-scrollbar-button { display: none; width: 0; height: 0; }
+
 :focus-visible {
   outline: 2px solid var(--color-olive);
   outline-offset: 5px;

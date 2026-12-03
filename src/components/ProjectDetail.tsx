@@ -24,8 +24,8 @@ export function ProjectDetail({ entry, collection, catalogue, onSelect, onClose,
     const unregister = languageTarget.current ? registerModalLanguageTarget(languageTarget.current) : undefined
     return () => { unregister?.(); element?.close() }
   }, [registerModalLanguageTarget])
-  return <dialog ref={dialog} className={styles.dialog} aria-labelledby="project-detail-title" data-web={!!project}
-    data-aula={caseStudy && project?.id === 'aula-circular' ? 'true' : undefined}
+  return <dialog ref={dialog} className={`${styles.dialog} warm-scrollbar`} aria-labelledby="project-detail-title" data-web={!!project}
+    data-case-study={!catalogue && project ? 'true' : undefined}
     onClose={event => { if (!event.currentTarget.open && event.currentTarget.isConnected) onClose() }}>
     <header className={caseStudy ? `${styles.header} ${styles.caseHeader}` : styles.header}>
       {!caseStudy && <div><p>{catalogue ? labels.catalogue : labels.detail}</p><h2 id="project-detail-title">{catalogue ? collection.title : entry.title}</h2></div>}

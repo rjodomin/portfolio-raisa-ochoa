@@ -62,7 +62,7 @@ export function ImageViewer({ images, index, onClose }: ViewerProps) {
 
   const image = images[current]
   if (!image) return null
-  return <dialog ref={dialog} className={styles.viewer} aria-label={text.viewer}
+  return <dialog ref={dialog} className={`${styles.viewer} warm-scrollbar`} aria-label={text.viewer}
     onCancel={event => { event.preventDefault(); onClose() }}
     onKeyDown={event => {
       if (event.key === 'ArrowLeft') { event.preventDefault(); previous() }

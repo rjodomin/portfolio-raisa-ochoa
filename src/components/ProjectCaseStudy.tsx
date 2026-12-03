@@ -7,11 +7,11 @@ import styles from './ProjectCaseStudy.module.css'
 const text = {
   es: { collection: 'PROYECTOS DAW', back: 'Volver a proyectos', about: 'Sobre el proyecto', participation: 'Mi participación',
     contributions: 'Principales contribuciones', technologies: 'Tecnologías utilizadas',
-    technical: 'Detalles técnicos y calidad del software', links: 'Enlaces', repository: 'Ver repositorio en GitHub',
+    technical: 'Detalles técnicos y calidad del software', skills: 'Competencias', galleries: 'Galerías', links: 'Enlaces', repository: 'Ver repositorio en GitHub',
     live: 'Ver aplicación', category: 'Categoría', context: 'Contexto', status: 'Estado', open: 'Ampliar imagen' },
   en: { collection: 'WEB DEVELOPMENT PROJECTS', back: 'Back to projects', about: 'About the project', participation: 'My role',
     contributions: 'Key contributions', technologies: 'Technologies used',
-    technical: 'Technical details and software quality', links: 'Links', repository: 'View GitHub repository',
+    technical: 'Technical details and software quality', skills: 'Skills', galleries: 'Galleries', links: 'Links', repository: 'View GitHub repository',
     live: 'View application', category: 'Category', context: 'Context', status: 'Status', open: 'Enlarge image' },
 } as const
 
@@ -86,10 +86,19 @@ export function ProjectCaseStudy({ project, number, onBack }: Props) {
     </ul>
   </section>
 )}
-    {(project.github || project.liveUrl) && <section className={styles.section}>
+    {study.galleries?.filter(gallery => gallery.images.length > 0).map(gallery => <section className={styles.section} key={gallery.title.es}>
+      <h3>{localized(gallery.title)}</h3>
+      <ProjectGallery images={gallery.images} />
+    </section>)}
+    {study.skills && <section className={styles.section}>
+      <h3>{labels.skills}</h3>
+      <ul className={styles.tags}>{study.skills.map(skill => <li key={skill.es}>{localized(skill)}</li>)}</ul>
+    </section>}
+    {(project.github || project.liveUrl || study.externalLinks?.length) && <section className={styles.section}>
       <h3>{labels.links}</h3><div className={styles.links}>
         {project.github && <a href={project.github} target="_blank" rel="noopener noreferrer">{labels.repository} ↗</a>}
         {project.liveUrl && <a href={project.liveUrl} target="_blank" rel="noopener noreferrer">{labels.live} ↗</a>}
+        {study.externalLinks?.map(link => <a key={link.url} href={link.url} target="_blank" rel="noopener noreferrer">{localized(link.label)} ↗</a>)}
       </div>
     </section>}
     <button className={styles.back} type="button" onClick={onBack}>← {labels.back}</button>

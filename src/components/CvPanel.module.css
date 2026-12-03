@@ -30,7 +30,7 @@
 .tags { display: flex; flex-wrap: wrap; gap: .4rem; list-style: none; margin: 0; padding: 0; }
 .tags li { padding: .2rem .6rem; border: 1px solid #d9b69a66; border-radius: 1rem; color: #fff3e2; font-size: .75rem; line-height: 1.4; }
 @media (min-width: 701px) and (min-height: 650px) {
-  .content { height: 100%; min-height: 0; box-sizing: border-box; overflow-y: auto; overscroll-behavior: contain; padding: 0 .75rem .5rem 0; scrollbar-width: thin; scrollbar-color: #d4b392 transparent; }
+  .content { height: 100%; min-height: 0; box-sizing: border-box; overflow-y: auto; overscroll-behavior: contain; padding: 0 .75rem .5rem 0; }
 }
 @media (min-width: 701px) { .document { position: sticky; top: 2rem; } }
 @media (max-width: 700px) { .preview { width: 7rem; } }

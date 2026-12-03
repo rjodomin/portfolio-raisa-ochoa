@@ -1,15 +1,17 @@
-// Carga los PNG disponibles en esta carpeta con Vite, sin deformar los originales.
-const logos = import.meta.glob<string>('../assets/projects/daw/*.png', {
+// Carga los assets disponibles sin crear imports rotos cuando todavía faltan imágenes.
+const assets = import.meta.glob<string>(['../assets/projects/daw/**/*.png', '../assets/projects/daw/**/*.webp'], {
   eager: true, query: '?url', import: 'default',
 })
-const logo = (name: string) => logos[`../assets/projects/daw/${name}`] ?? ''
+const asset = (name: string) => assets[`../assets/projects/daw/${name}`] ?? ''
+const logo = (name: string) => asset(name)
 
 // Las capturas existentes se incorporan a la compilación de Vite; las ausentes no generan marcadores.
-const images = import.meta.glob<string>(['../assets/projects/daw/aula-circular/*.png', '../assets/projects/daw/aula-circular/screenshots/*.png'], {
-  eager: true, query: '?url', import: 'default',
-})
 const screenshot = (filename: string, title: LocalizedText, description: LocalizedText): ProjectImage | undefined => {
-  const src = images[`../assets/projects/daw/aula-circular/screenshots/${filename}.png`]
+  const src = asset(`aula-circular/screenshots/${filename}.png`)
+  return src ? { src, title, description } : undefined
+}
+const projectImage = (filename: string, title: LocalizedText, description: LocalizedText): ProjectImage | undefined => {
+  const src = asset(`esn-spain/${filename}`)
   return src ? { src, title, description } : undefined
 }
 const existingImages = (items: (ProjectImage | undefined)[]): ProjectImage[] => items.filter((item): item is ProjectImage => !!item)
@@ -32,6 +34,9 @@ export type ProjectCaseStudy = {
   technologyGroups: { title: LocalizedText; items: string[] }[]
   gallery: ProjectImage[]
   technicalImages: { title: LocalizedText; description: LocalizedText }[]
+  galleries?: { title: LocalizedText; images: ProjectImage[] }[]
+  skills?: LocalizedText[]
+  externalLinks?: { label: LocalizedText; url: string }[]
   dataModel?: ProjectImage
 }
 
@@ -118,6 +123,83 @@ export const webProjects: WebProject[] = [
     },
   },
   {
+    id: 'esn-spain', color: '#b3caa0', logo: logo('esn-spain/esn-logo.webp'),
+    name: { es: 'ESN España — Administración web e infraestructura IT', en: 'ESN Spain — Web & IT Infrastructure' },
+    summary: {
+      es: 'Administración web, gestión de infraestructura, migración de servidores, seguridad y soporte técnico para la red nacional de Erasmus Student Network.',
+      en: 'Web administration, infrastructure management, server migration, security and technical support for the national Erasmus Student Network.',
+    },
+    caseStudy: {
+      subtitle: { es: 'Erasmus Student Network España', en: 'Erasmus Student Network Spain' },
+      category: { es: 'Experiencia técnica en una organización sin ánimo de lucro', en: 'Hands-on technical experience within a non-profit organisation' },
+      year: '—',
+      projectType: { es: 'Proyecto colaborativo', en: 'Collaborative project' },
+      role: { es: 'Web Project Administrator', en: 'Web Project Administrator' },
+      area: { es: 'Producción real', en: 'Live production environment' },
+      context: { es: 'Miembro del equipo de soporte técnico nacional durante un año', en: 'National IT Support Team Member for one year' },
+      status: { es: 'Experiencia profesional', en: 'Professional experience' },
+      description: [
+        { es: 'Durante mi trayectoria en Erasmus Student Network España, desempeñé el cargo de Web Project Administrator y formé parte durante un año del equipo de soporte técnico nacional.', en: 'During my time at Erasmus Student Network Spain, I served as Web Project Administrator and spent one year as a member of the national IT support team.' },
+        { es: 'Mi trabajo estuvo centrado en la administración, mantenimiento y evolución del ecosistema digital de la organización, participando en la creación de plataformas web, la gestión de infraestructura, la migración de servidores, la resolución de incidencias de seguridad y la formación de personas voluntarias.', en: 'My work focused on the administration, maintenance and development of the organisation’s digital ecosystem. I contributed to website creation, infrastructure management, server migrations, security incident resolution and volunteer training.' },
+        { es: 'Esta experiencia me permitió trabajar en entornos reales de producción, colaborar con equipos multidisciplinares y adquirir una visión integral del ciclo de vida de los servicios digitales.', en: 'This experience allowed me to work in live production environments, collaborate with multidisciplinary teams and develop a comprehensive understanding of the digital service lifecycle.' },
+      ],
+      participation: [
+        { es: 'Participé en la administración, configuración, mantenimiento y soporte del entorno web nacional de ESN España y de plataformas de sus secciones locales, principalmente mediante Drupal.', en: 'I contributed to the administration, configuration, maintenance and support of ESN Spain’s national website and local section platforms, primarily using Drupal.' },
+        { es: 'También colaboré en la configuración de entornos WordPress para el Secretariado y para la calculadora de becas Erasmus, sin atribuirme el desarrollo completo de la herramienta ni de su lógica interna.', en: 'I also contributed to configuring WordPress environments for the Secretariat and the Erasmus Grant Calculator, without claiming the complete development of the tool or its internal logic.' },
+        { es: 'Como miembro del equipo de soporte técnico nacional, ayudé a resolver incidencias, acompañar a personas voluntarias y transferir conocimientos técnicos a perfiles con diferentes niveles de experiencia.', en: 'As a member of the national IT support team, I helped resolve incidents, guide volunteers and share technical knowledge with people with different levels of experience.' },
+      ],
+      contributions: [
+        { title: { es: 'Ecosistema web', en: 'Web ecosystem' }, description: { es: 'Administración y mantenimiento de plataformas nacionales y de secciones locales basadas principalmente en Drupal.', en: 'Administration and maintenance of national and local-section platforms primarily based on Drupal.' } },
+        { title: { es: 'WordPress y servicios digitales', en: 'WordPress and digital services' }, description: { es: 'Configuración de entornos WordPress utilizados por el Secretariado y por la calculadora de becas Erasmus.', en: 'Configuration of WordPress environments used by the Secretariat and the Erasmus Grant Calculator.' } },
+        { title: { es: 'Administración de servidores', en: 'Server administration' }, description: { es: 'Administración y configuración de servidores web, mantenimiento de entornos existentes, puesta en funcionamiento de nuevos servidores y resolución de incidencias de infraestructura.', en: 'Web server administration and configuration, maintenance of existing environments, deployment of new servers and infrastructure troubleshooting.' } },
+        { title: { es: 'Hosting y cPanel', en: 'Hosting and cPanel' }, description: { es: 'Gestión de entornos de alojamiento mediante cPanel, configuración de plataformas web y participación en tareas de migración y mantenimiento.', en: 'Management of hosting environments using cPanel, web platform configuration and contribution to migration and maintenance tasks.' } },
+        { title: { es: 'Infraestructura cloud', en: 'Cloud infrastructure' }, description: { es: 'Participación en la administración, puesta en funcionamiento y mantenimiento de entornos alojados en Amazon Web Services.', en: 'Contribution to the administration, deployment and maintenance of environments hosted on Amazon Web Services.' } },
+        { title: { es: 'Migración de servidores', en: 'Server migration' }, description: { es: 'Participación en la migración de servicios web, la configuración de nuevos entornos de alojamiento y su adaptación a la nueva infraestructura.', en: 'Contribution to web service migration, new hosting environment configuration and platform adaptation.' } },
+        { title: { es: 'Seguridad y recuperación de servicios', en: 'Security and service recovery' }, description: { es: 'Participación en labores de recuperación, resolución de problemas de seguridad, mantenimiento del entorno y diagnóstico de incidencias técnicas reales.', en: 'Contribution to recovery efforts, security issue resolution, environment maintenance and real-world technical troubleshooting.' } },
+        { title: { es: 'Soporte técnico nacional', en: 'National IT support' }, description: { es: 'Diagnóstico de incidencias, soporte de plataformas web, asistencia a secciones locales y colaboración con el equipo IT nacional.', en: 'Incident troubleshooting, web platform support, assistance to local sections and collaboration with the national IT team.' } },
+        { title: { es: 'Formación y transferencia de conocimientos', en: 'Training and knowledge sharing' }, description: { es: 'Formación, resolución de consultas y adaptación de contenidos técnicos a personas voluntarias con diferentes niveles de experiencia.', en: 'Training, answering questions and adapting technical content for volunteers with different levels of experience.' } },
+        { title: { es: 'Administración de proyectos web', en: 'Web project administration' }, description: { es: 'Coordinación tecnológica, identificación de necesidades, resolución de problemas y mantenimiento de servicios web en producción.', en: 'Technical coordination, requirements identification, problem-solving and maintenance of live web services.' } },
+      ],
+      technologyGroups: [
+        { title: { es: 'CMS', en: 'CMS' }, items: ['Drupal', 'WordPress'] },
+        { title: { es: 'Infraestructura', en: 'Infrastructure' }, items: ['cPanel', 'Amazon Web Services (AWS)'] },
+      ],
+      gallery: [],
+      galleries: [
+        { title: { es: 'Ecosistema web', en: 'Web ecosystem' }, images: [
+          projectImage('esn-spain-home.webp', { es: 'Web nacional de ESN España', en: 'ESN Spain national website' }, { es: 'Entorno público de la web nacional de ESN España.', en: 'Public environment of ESN Spain’s national website.' }),
+          projectImage('esn-secretariado.webp', { es: 'Secretariado de ESN España', en: 'ESN Spain Secretariat' }, { es: 'Entorno público relacionado con los servicios digitales del Secretariado.', en: 'Public environment related to the Secretariat’s digital services.' }),
+          projectImage('esn-calculadora-becas.webp', { es: 'Calculadora de becas Erasmus', en: 'Erasmus Grant Calculator' }, { es: 'Herramienta pública de información sobre ayudas para estudiantes de movilidad internacional.', en: 'Public tool providing information about financial support for international mobility students.' }),
+          projectImage('esn-seccion-01.webp', { es: 'Web de una sección local', en: 'Local section website' }, { es: 'Captura pendiente de incorporar.', en: 'Screenshot to be added.' }),
+          projectImage('esn-seccion-02.webp', { es: 'Web de una sección local', en: 'Local section website' }, { es: 'Captura pendiente de incorporar.', en: 'Screenshot to be added.' }),
+          projectImage('esn-seccion-03.webp', { es: 'Web de una sección local', en: 'Local section website' }, { es: 'Captura pendiente de incorporar.', en: 'Screenshot to be added.' }),
+        ].filter((item): item is ProjectImage => !!item) },
+        { title: { es: 'Formación y encuentros', en: 'Training and events' }, images: [
+          projectImage('esn-formacion-01.webp', { es: 'Formación técnica', en: 'Technical training' }, { es: 'Fotografía real de una formación pendiente de incorporar.', en: 'Real training photograph to be added.' }),
+          projectImage('esn-formacion-02.webp', { es: 'Formación técnica', en: 'Technical training' }, { es: 'Fotografía real de una formación pendiente de incorporar.', en: 'Real training photograph to be added.' }),
+          projectImage('esn-formacion-03.webp', { es: 'Encuentro de trabajo', en: 'Working event' }, { es: 'Fotografía real de un encuentro pendiente de incorporar.', en: 'Real event photograph to be added.' }),
+        ].filter((item): item is ProjectImage => !!item) },
+      ],
+      technicalImages: [],
+      skills: [
+        { es: 'Administración web', en: 'Web Administration' }, { es: 'Gestión de CMS', en: 'CMS Management' },
+        { es: 'Administración de servidores', en: 'Server Administration' }, { es: 'Migración de servidores', en: 'Server Migration' },
+        { es: 'Alojamiento web', en: 'Web Hosting' }, { es: 'Computación en la nube', en: 'Cloud Computing' },
+        { es: 'Infraestructura web', en: 'Web Infrastructure' }, { es: 'Seguridad web', en: 'Web Security' },
+        { es: 'Recuperación de servicios', en: 'Service Recovery' }, { es: 'Soporte técnico', en: 'Technical Support' },
+        { es: 'Resolución de incidencias', en: 'Troubleshooting' }, { es: 'Gestión de proyectos web', en: 'Web Project Management' },
+        { es: 'Coordinación técnica', en: 'Technical Coordination' }, { es: 'Trabajo en equipo', en: 'Team Collaboration' },
+        { es: 'Formación tecnológica', en: 'IT Training' }, { es: 'Transferencia de conocimientos', en: 'Knowledge Sharing' },
+        { es: 'Resolución de problemas', en: 'Problem Solving' }, { es: 'Comunicación técnica', en: 'Technical Communication' },
+        { es: 'Capacidad de adaptación', en: 'Adaptability' },
+      ],
+      externalLinks: [
+        { label: { es: 'Web oficial de ESN España', en: 'ESN Spain Official Website' }, url: 'https://www.esn-spain.org/' },
+      ],
+    },
+  },
+    /**
+  {
     id: 'framework', color: '#eaa8b4', logo: logo('logo-framework.png'),
     name: { es: 'FRAMEWORK — Production Management', en: 'FRAMEWORK — Production Management' },
     summary: { es: 'Información del proyecto pendiente de incorporar.', en: 'Project information coming soon.' },
@@ -129,6 +211,7 @@ export const webProjects: WebProject[] = [
     description: { es: 'Portfolio personal de Raisa Ochoa desarrollado con React, TypeScript y Vite. Integra carátulas interactivas, un tocadiscos animado, iluminación ambiental y una lámpara que se puede encender y apagar. La escena utiliza fotografías y controles HTML sobre un plano de coordenadas compartido.', en: 'Raisa Ochoa’s personal portfolio, built with React, TypeScript and Vite. It features interactive record covers, an animated record player, ambient lighting and a lamp that can be switched on and off. The scene uses photographs and HTML controls on a shared coordinate plane.' },
     technologies: ['React', 'TypeScript', 'Vite', 'CSS Modules', 'ResizeObserver'],
   },
+  */
 ]
 
 export const webProjectLabels = {

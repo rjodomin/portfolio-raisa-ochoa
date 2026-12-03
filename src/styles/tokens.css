@@ -6,6 +6,19 @@
   --color-olive: #596745;
   --color-line: #dcded3;
   --color-selection: #dce5cd;
+  --case-background: #2b241f;
+  --case-text: #f7efe2;
+  --case-muted: #dfcdb9;
+  --case-border: #907969;
+  --case-accent: #a8be92;
+  --case-tag-background: #40342c;
+  --case-primary-background: #41543b;
+  --case-primary-foreground: #f7f5e9;
+  --case-focus: #f0c894;
+  --case-image-background: #3b3029;
+  --case-dot-active: #f2d4ac;
+  --case-nav-hover: #58483c;
+  --scrollbar-thumb: #d4b392;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
 }

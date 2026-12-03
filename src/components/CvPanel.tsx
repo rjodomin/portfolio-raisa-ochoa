@@ -21,7 +21,7 @@ export function CvPanel() {
         <a className={styles.download} href={cvFile} download={cvDownloadNames[locale]}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 3v12m-4-4 4 4 4-4M4 17v3h16v-3" /></svg>{content.download}</a>
       </div>
     </aside>
-    <div className={styles.content} role="region" aria-label={content.profileTitle} tabIndex={0}>
+    <div className={`${styles.content} warm-scrollbar`} role="region" aria-label={content.profileTitle} tabIndex={0}>
       <section className={styles.section}>
         <h3>{content.profileTitle}</h3>
         {content.profile.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
