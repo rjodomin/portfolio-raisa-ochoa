@@ -1,4 +1,6 @@
-.introduction { width: 100%; }
+.introduction { 
+  position: absolute;
+  left: 40%;}
 .eyebrow { margin: 0 0 .95cqw; font-size: max(11px, .92cqw); letter-spacing: .12em; text-transform: uppercase; }
 .title { margin: 0; max-width: 5em; font-size: 4.8cqw; font-weight: 750; letter-spacing: -.055em; line-height: .83; }
 .subtitle { margin: .95cqw 0 0; max-width: 100%; font-size: max(12px, .98cqw); line-height: 1.5; letter-spacing: .1em; text-transform: uppercase; }
